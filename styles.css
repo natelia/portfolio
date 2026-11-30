@@ -1,106 +1,160 @@
-/* Hallmark · shape: masthead over evidence · genre: editorial (custom, inherited from the CV) · theme: custom · job: hire · idea: "A junior's page where every claim sits beside the thing a recruiter can check: the app, the specs, the CI" · vibe: "white sheet, thin rules, one indigo signal" */
-/* Hallmark · paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Lato · body: Lato · hero: top-heavy, the CV's name-then-summary order at screen scale, the product running full width under it · nav: the CV topbar carried over, wordmark then GitHub, LinkedIn, email and the city between hairlines, no button · footer: a short mast on a darker paper, one mailto set large, the city, two links · imagery: screenshots 2, the owner's own from the public OscarsMates README · signature: the tracked-caps name over the live movies index */
-/* Hallmark · axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a junior portfolio is a crowded shelf; led with her own app as evidence and kept every line checkable */
-/* Hallmark · waive 1 · the CV (~/Documents/cv/cv.html) sets Lato and the brief binds the page to the CV · the page inherits the CV's face so both read as one set */
+/* Hallmark · shape: the work pinned over evidence · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Archivo · body: Lato · hero: Banner, the name and one sentence over half the screen, the recording as the first section · nav: edge-aligned bar, the wordmark and three contact links · footer: a mast, the wordmark over the mail · signature: the OscarsMates screens changing while the chapter holds still, on a canvas that tints toward indigo
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no logged build to rotate against, so the variety is argued on the page: the work comes before any figure, the record after it, and no section repeats a composition */
+/* Hallmark · waive 49b · the mast's mail address breaks after the @ into two lines on a 375 screen · an address cannot shorten and the owner's CV prints it whole */
+/* Hallmark · answered F8 · pane and step are the two halves of one pinned chapter, both keyed to the same --case timeline of scroll-choreography 1 */
+/* Hallmark · hero-review: in-thread · 1 finding, the pause control hung 18px under the recording · 1 resolved */
+/* Hallmark · finish-review: in-thread · 1 finding, the RSpec count prints in the facts and again in the figures (69 allows two) · 0 resolved, 1 left to the owner · gap: none. Measured, not viewed: this session's model reads no images */
 @import url("./tokens.css");
 @import url("./base.css");
 
-/* ---------- topbar: the CV's own contact bar ---------- */
+/* ---------- the canvas: paper, then the indigo tint while the work chapter is on screen ---------- */
+body { transition: background-color var(--dur-scene) var(--ease-in-out); }
+body[data-scene="case"] { background: var(--color-scene); }
+
+/* ---------- one reveal: a fade with an 8px rise, once, visible without the script ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 40ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- nav: the wordmark at one edge, the three ways to reach her at the other ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
-
 .topbar { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.topbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); min-height: var(--space-2xl); padding-block: var(--space-md); }
+.topbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); min-height: var(--space-2xl); padding-block: var(--space-sm); }
 .wordmark { color: var(--color-ink); font: 700 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .wordmark:hover { color: var(--color-accent); }
-.topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
-.topbar__list li { display: flex; align-items: center; gap: var(--space-sm); }
-.topbar__list li + li::before { width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); content: ""; }
-.topbar__list a { color: var(--color-ink); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
-.topbar__list a:hover { color: var(--color-accent); text-decoration: underline; }
+.topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.topbar__list a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.topbar__list a:hover { color: var(--color-accent); }
 
-/* ---------- hero: name, one sentence, actions, then the product full width ---------- */
-.hero { padding-top: var(--space-xl); }
-.hero__name { color: var(--color-ink); font: 700 var(--text-display)/1.06 var(--font-display); letter-spacing: 0.24em; text-transform: uppercase; }
-.hero__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; margin-top: var(--space-xl); }
-.hero__lede { max-width: 34ch; font: italic 300 var(--text-xl)/1.4 var(--font-body); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+/* ---------- controls: one filled primary, outlined secondaries ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.btn--quiet { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn--quiet { background: transparent; border-color: var(--color-ink-2); color: var(--color-ink); }
 .btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-ink); color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } }
 
-.hero__shot { margin: var(--space-xl) 0 0; }
-.hero__shot figcaption { margin-bottom: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); }
-.shot { display: block; width: 100%; height: auto; object-fit: cover; object-position: top center; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; }
-
-/* ---------- section heads: the CV's short bar above the heading ---------- */
-.section-title { position: relative; margin: 0 0 var(--space-lg); padding-top: var(--space-md); max-width: 22ch; color: var(--color-ink); font: 700 var(--text-section)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
-.section-title::before { position: absolute; top: 0; left: 0; width: var(--space-2xl); height: var(--space-2xs); background: var(--color-accent); content: ""; }
-
-/* ---------- OscarsMates: the case, a spec list beside the second screen ---------- */
-.case { padding-top: var(--section-gap); }
-.case__grid { display: grid; grid-template-areas: "head shot" "links shot" "facts shot"; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; }
-.case__head { grid-area: head; }
-.case__shot { grid-area: shot; margin: 0; }
-.facts { grid-area: facts; display: grid; gap: var(--space-md) 0; margin: var(--space-lg) 0 0; }
-.case__intro { max-width: 46ch; }
-.case__links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.16em; transition: color var(--dur-short) var(--ease-out); }
-.link:hover, .link:active { color: var(--color-ink); }
-.link:visited { color: var(--color-accent); }
-.facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
-.facts dt { color: var(--color-ink); font-weight: 700; }
-.facts dd { max-width: 48ch; margin: 0; color: var(--color-ink-2); }
+.link:hover { color: var(--color-ink); }
 
-/* ---------- experience: the CV's sheet lying on the desk ---------- */
-.desk { margin-top: var(--section-gap-s); padding-block: var(--space-3xl); background: var(--color-paper-3); }
-.sheet { padding: var(--space-3xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-.sheet__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); margin-top: var(--space-xl); }
-.sheet__side section + section { margin-top: var(--space-xl); }
-.sheet h3 { margin: 0 0 var(--space-md); max-width: 30ch; color: var(--color-ink); font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.01em; }
-.sheet__side h3 { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
-.ticks { margin: 0; padding: 0; list-style: none; }
-.ticks li { position: relative; padding-left: var(--space-lg); }
-.ticks li::before { position: absolute; left: 0; color: var(--color-accent); content: "›"; }
-.entry + .entry { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
-.date { margin: 0; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.entry p { max-width: 60ch; margin: var(--space-md) 0 0; }
+/* ---------- hero: the name, one sentence in two lines, two actions, over half the screen ---------- */
+.hero { display: flex; flex-direction: column; justify-content: center; min-height: 56svh; padding-block: var(--space-lg); }
+.hero__name { font-size: var(--text-hero); line-height: 0.94; letter-spacing: -0.03em; }
+.hero__lead { margin-top: var(--space-md); max-width: 44ch; color: var(--color-ink); font: 700 var(--text-claim)/1.15 var(--font-display); letter-spacing: -0.015em; }
+.hero__lead .claim-line { display: block; }
+.hero__lead .claim { color: var(--color-accent); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 
-/* ---------- about: one statement, then the dated record ---------- */
-.about { padding-top: var(--section-gap); }
-.statement { max-width: 46ch; font: italic 300 var(--text-lg)/1.45 var(--font-body); }
-.log { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
-.log li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+/* ---------- the first section: the app running, full width ---------- */
+.showcase { padding-top: var(--space-lg); }
+.showcase__frame { width: 100%; margin: 0; }
+.showcase__video { position: relative; }
+.showcase__frame video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; background: var(--color-paper-3); }
+.showcase__frame figcaption { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
+.loop__toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.loop__toggle:hover { background: var(--color-paper-2); border-color: var(--color-paper); color: var(--color-ink); }
+[data-loop]:not(.is-running) *, [data-loop]:not(.is-running) *::before, [data-loop]:not(.is-running) *::after { animation-play-state: paused !important; }
+html:not(.js) [data-loop-toggle] { display: none; }
+@media (prefers-reduced-motion: reduce) { [data-loop-toggle] { display: none; } }
+
+/* ---------- OscarsMates: a chapter that holds still while three screens pass ---------- */
+/* Still, in every browser: the title and its line, then three rows, each a step beside its screen. */
+.case__stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "s1" "p1" "s2" "p2" "s3" "p3" "links"; gap: var(--space-lg) var(--gap-columns); align-items: start; padding-block: var(--section-gap-s); }
+.case__title { grid-area: title; }
+.case__intro { grid-area: intro; max-width: 44ch; color: var(--color-ink-2); font-size: var(--text-lead); }
+.step { margin: 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
+.step--1 { grid-area: s1; } .step--2 { grid-area: s2; } .step--3 { grid-area: s3; }
+.case__media { display: contents; }
+.pane { margin: 0; }
+.pane img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; background: var(--color-paper-3); }
+.pane:nth-child(1) { grid-area: p1; } .pane:nth-child(2) { grid-area: p2; } .pane:nth-child(3) { grid-area: p3; }
+.case__links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 60rem) {
+  .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "intro intro" "s1 p1" "s2 p2" "s3 p3" "links links"; align-items: center; row-gap: var(--space-2xl); padding-block: var(--section-gap); }
+}
+/* Moving, where scroll-driven animations run: the chapter pins for two screens, and the track's own timeline hands each step and each screen its third. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .case__track { min-height: 300vh; view-timeline: --case block; }
+    .case__stage { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; grid-template-areas: "title media" "intro media" "s1 media" "s2 media" "s3 media" "links media"; grid-template-rows: auto auto 1fr 1fr 1fr auto; row-gap: var(--space-md); padding-block: var(--space-2xl); }
+    .case__media { display: block; grid-area: media; position: relative; align-self: center; aspect-ratio: 16 / 9; }
+    .pane { position: absolute; inset: 0; opacity: 0; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .pane img { height: 100%; }
+    .pane:nth-child(1) { animation-name: case-screen-1; } .pane:nth-child(2) { animation-name: case-screen-2; } .pane:nth-child(3) { animation-name: case-screen-3; }
+    .step { opacity: 0.55; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .step--1 { animation-name: case-step-1; } .step--2 { animation-name: case-step-2; } .step--3 { animation-name: case-step-3; }
+  }
+}
+@keyframes case-step-1 { from, 29% { opacity: 1; } 34%, to { opacity: 0.55; } }
+@keyframes case-step-2 { from, 29% { opacity: 0.55; } 34%, 62% { opacity: 1; } 67%, to { opacity: 0.55; } }
+@keyframes case-step-3 { from, 62% { opacity: 0.55; } 67%, to { opacity: 1; } }
+@keyframes case-screen-1 { from, 29% { opacity: 1; transform: none; } 34%, to { opacity: 0; transform: scale(1.03); } }
+@keyframes case-screen-2 { from, 29% { opacity: 0; transform: scale(1.03); } 34%, 62% { opacity: 1; transform: none; } 67%, to { opacity: 0; transform: scale(1.03); } }
+@keyframes case-screen-3 { from, 62% { opacity: 0; transform: scale(1.03); } 67%, to { opacity: 1; transform: none; } }
+
+/* ---------- the record: five facts as rows, a hairline between each ---------- */
+.facts { display: grid; margin: 0; padding-bottom: var(--section-gap); }
+.facts > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.facts > div:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.facts dt { grid-column: 1 / 5; color: var(--color-ink); font-weight: 700; }
+.facts dd { grid-column: 6 / 13; margin: 0; max-width: 60ch; color: var(--color-ink-2); }
+
+/* ---------- what I work with: the figures and the tools on ink ---------- */
+.band { padding-block: var(--section-gap-s); background: var(--color-ink); color: var(--color-on-ink); }
+.band h2 { color: var(--color-paper); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--space-2xl) 0 0; }
+.stats > div { display: flex; flex-direction: column-reverse; align-items: flex-start; padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule-dark); }
+.stats > div:first-child { padding-left: 0; border-left: 0; }
+.stats dd { margin: 0; color: var(--color-paper); font: 700 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.stats dt { margin-top: var(--space-md); color: var(--color-on-ink); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-2xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.tools li { position: relative; padding-left: var(--space-lg); }
+.tools li::before { position: absolute; left: 0; color: var(--color-paper); content: "›"; }
+.languages { margin-top: var(--space-2xl); }
+.languages p { margin-top: var(--space-xs); }
+
+/* ---------- what I did at Visuality: the head beside the two entries ---------- */
+.work { padding-top: var(--section-gap); }
+.work__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.work__head { grid-column: 1 / 5; }
+.work__list { grid-column: 6 / 13; margin: 0; padding: 0; list-style: none; }
+.entry { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.entry:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.date { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.entry p { margin-top: var(--space-md); }
+
+/* ---------- I learned by building: a statement, then the dated record ---------- */
+.about { padding-top: var(--section-gap-l); }
+.statement { max-width: 26ch; font: italic 300 var(--text-3xl)/1.25 var(--font-body); color: var(--color-ink); }
+.log { display: grid; margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
 .log li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.log__when { color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.about__now { max-width: 60ch; margin: var(--space-2xl) 0 0; }
+.log__when { grid-column: 1 / 4; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.log li > span:last-child { grid-column: 4 / 13; }
+.about__now { margin-top: var(--space-2xl); max-width: 50ch; }
 
-/* ---------- mast: the close is contact ---------- */
-.mast { margin-top: var(--section-gap); padding-block: var(--space-3xl); background: var(--color-paper-2); }
-.mast__mail { display: inline-block; margin-top: var(--space-lg); color: var(--color-accent); font: 700 clamp(1.25rem, 1.6vw + 0.9rem, 3.25rem)/1.15 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; overflow-wrap: break-word; transition: color var(--dur-short) var(--ease-out); }
+/* ---------- the close: a mast, the mail set large ---------- */
+.mast { margin-top: var(--section-gap-l); padding-block: var(--space-3xl); background: var(--color-paper-2); }
+.mast__mail { display: block; width: fit-content; max-width: 100%; margin-top: var(--space-lg); color: var(--color-accent); font: 700 clamp(1.5rem, 4.2vw + 0.5rem, 3.75rem)/1.15 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; overflow-wrap: break-word; transition: color var(--dur-short) var(--ease-out); }
 .mast__mail:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-.mast__line { margin: var(--space-lg) 0 0; }
-.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+.mast__line { margin-top: var(--space-lg); }
+.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
 
 /* ---------- phone ---------- */
 @media (max-width: 60rem) {
-  .hero__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
-  .hero__actions { justify-content: flex-start; }
-  .case__grid { grid-template-areas: "head" "links" "shot" "facts"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .sheet { padding: var(--space-2xl); }
-  .sheet__grid { grid-template-columns: minmax(0, 1fr); }
-  .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+  .facts > div, .work__grid, .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
+  .facts dt, .facts dd, .work__head, .work__list, .log__when, .log li > span:last-child { grid-column: 1 / -1; }
+  .work__head { margin-bottom: var(--space-xl); }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div { padding: var(--space-md) 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule-dark); }
+  .stats > div:first-child { padding-top: 0; border-top: 0; }
 }
 @media (max-width: 40rem) {
-  .hero { padding-top: var(--space-lg); }
-  .btn { flex: 1 1 100%; }
-  .hero__shot .shot { aspect-ratio: 4 / 3; object-position: left top; }
-  .sheet { padding: var(--space-lg); }
-  .facts > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
-  .mast__mail { font-size: var(--text-md); }
+  .hero__actions .btn { flex: 1 1 100%; }
 }

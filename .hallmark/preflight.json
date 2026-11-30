@@ -2,16 +2,16 @@
   "signals": [
     {
       "signal": "an existing system to preserve: the CV",
-      "source": "Documents/cv/cv.html:9-16 (tokens), :117-150 (hero), :151-180 (section heads), :60-70 (page sheet)",
-      "preserved": ["Lato 300 italic, 400, 700 (the CV's embedded font files)", "paper, ink and hairline greys", "the indigo link colour as the one accent", "the › list marker", "the light italic summary as the lede", "the topbar of contact links between hairlines", "a white sheet with a shadow lying on a grey desk", "the short bar above each section head"],
-      "introduced": ["OKLCH tokens tinted toward the indigo anchor", "web scale: 18px body, 43px section heads, a 76px tracked-caps name", "the accent bar above section heads", "a 4px indigo bar instead of the CV's 4px grey bar"]
+      "source": "tokens.css (the CV's own Lato files, embedded; Archivo variable) and Documents/cv/cv.html:9-16 (palette)",
+      "preserved": ["Lato 300 italic, 400, 700 (the CV's embedded font files)", "Archivo for display", "paper, ink and hairline greys in OKLCH, tinted toward indigo", "the indigo link colour as the one accent", "the › list marker"],
+      "introduced": ["the Hallmark scale: 52px section heads, a poster-scale 124px name", "an ink band for the figures", "a scene tint, the same indigo as a paper wash"]
     },
     {
       "signal": "the product: OscarsMates",
-      "source": "OscarsMates README.md and docs/screenshots/*.png (github.com/natelia/OscarsMates), https://oscars-mates.kalinka.cat/",
-      "preserved": ["two screenshots already published in the README", "every figure and claim on the page comes from the README or the CV"],
-      "introduced": []
+      "source": "https://oscars-mates.kalinka.cat/ signed out: media/om-movies-loop.webm (6.7 s, recorded 2026-11-30), img/oscarsmates-movies.webp, img/oscarsmates-ranking.webp, img/oscarsmates-nominations.webp; README.md for the three step captions and the figures",
+      "preserved": ["both screenshots the first page published", "every fact and link of the first page"],
+      "introduced": ["the recording in the first section", "the nominations screen"]
     }
   ],
-  "absent": ["a portrait", "client screenshots (CloseKnit is a client product)", "logos", "quotes", "any number not in the README or the CV"]
+  "absent": ["a portrait", "client screenshots (CloseKnit is a client product)", "logos", "quotes", "any number not in the README, the repository or the CV"]
 }

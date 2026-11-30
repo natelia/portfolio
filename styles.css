@@ -1,0 +1,106 @@
+/* Hallmark · shape: masthead over evidence · genre: editorial (custom, inherited from the CV) · theme: custom · job: hire · idea: "A junior's page where every claim sits beside the thing a recruiter can check: the app, the specs, the CI" · vibe: "white sheet, thin rules, one indigo signal" */
+/* Hallmark · paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Lato · body: Lato · hero: top-heavy, the CV's name-then-summary order at screen scale, the product running full width under it · nav: the CV topbar carried over, wordmark then GitHub, LinkedIn, email and the city between hairlines, no button · footer: a short mast on a darker paper, one mailto set large, the city, two links · imagery: screenshots 2, the owner's own from the public OscarsMates README · signature: the tracked-caps name over the live movies index */
+/* Hallmark · axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a junior portfolio is a crowded shelf; led with her own app as evidence and kept every line checkable */
+/* Hallmark · waive 1 · the CV (~/Documents/cv/cv.html) sets Lato and the brief binds the page to the CV · the page inherits the CV's face so both read as one set */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- topbar: the CV's own contact bar ---------- */
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.topbar { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.topbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); min-height: var(--space-2xl); padding-block: var(--space-md); }
+.wordmark { color: var(--color-ink); font: 700 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.wordmark:hover { color: var(--color-accent); }
+.topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.topbar__list li { display: flex; align-items: center; gap: var(--space-sm); }
+.topbar__list li + li::before { width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); content: ""; }
+.topbar__list a { color: var(--color-ink); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.topbar__list a:hover { color: var(--color-accent); text-decoration: underline; }
+
+/* ---------- hero: name, one sentence, actions, then the product full width ---------- */
+.hero { padding-top: var(--space-xl); }
+.hero__name { color: var(--color-ink); font: 700 var(--text-display)/1.06 var(--font-display); letter-spacing: 0.24em; text-transform: uppercase; }
+.hero__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; margin-top: var(--space-xl); }
+.hero__lede { max-width: 34ch; font: italic 300 var(--text-xl)/1.4 var(--font-body); }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--quiet { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
+.btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-ink); color: var(--color-ink); }
+
+.hero__shot { margin: var(--space-xl) 0 0; }
+.hero__shot figcaption { margin-bottom: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); }
+.shot { display: block; width: 100%; height: auto; object-fit: cover; object-position: top center; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; }
+
+/* ---------- section heads: the CV's short bar above the heading ---------- */
+.section-title { position: relative; margin: 0 0 var(--space-lg); padding-top: var(--space-md); max-width: 22ch; color: var(--color-ink); font: 700 var(--text-section)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
+.section-title::before { position: absolute; top: 0; left: 0; width: var(--space-2xl); height: var(--space-2xs); background: var(--color-accent); content: ""; }
+
+/* ---------- OscarsMates: the case, a spec list beside the second screen ---------- */
+.case { padding-top: var(--section-gap); }
+.case__grid { display: grid; grid-template-areas: "head shot" "links shot" "facts shot"; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; }
+.case__head { grid-area: head; }
+.case__shot { grid-area: shot; margin: 0; }
+.facts { grid-area: facts; display: grid; gap: var(--space-md) 0; margin: var(--space-lg) 0 0; }
+.case__intro { max-width: 46ch; }
+.case__links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.16em; transition: color var(--dur-short) var(--ease-out); }
+.link:hover, .link:active { color: var(--color-ink); }
+.link:visited { color: var(--color-accent); }
+.facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.facts dt { color: var(--color-ink); font-weight: 700; }
+.facts dd { max-width: 48ch; margin: 0; color: var(--color-ink-2); }
+
+/* ---------- experience: the CV's sheet lying on the desk ---------- */
+.desk { margin-top: var(--section-gap-s); padding-block: var(--space-3xl); background: var(--color-paper-3); }
+.sheet { padding: var(--space-3xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.sheet__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); margin-top: var(--space-xl); }
+.sheet__side section + section { margin-top: var(--space-xl); }
+.sheet h3 { margin: 0 0 var(--space-md); max-width: 30ch; color: var(--color-ink); font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.01em; }
+.sheet__side h3 { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.ticks { margin: 0; padding: 0; list-style: none; }
+.ticks li { position: relative; padding-left: var(--space-lg); }
+.ticks li::before { position: absolute; left: 0; color: var(--color-accent); content: "›"; }
+.entry + .entry { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.date { margin: 0; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.entry p { max-width: 60ch; margin: var(--space-md) 0 0; }
+
+/* ---------- about: one statement, then the dated record ---------- */
+.about { padding-top: var(--section-gap); }
+.statement { max-width: 46ch; font: italic 300 var(--text-lg)/1.45 var(--font-body); }
+.log { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.log li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.log__when { color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.about__now { max-width: 60ch; margin: var(--space-2xl) 0 0; }
+
+/* ---------- mast: the close is contact ---------- */
+.mast { margin-top: var(--section-gap); padding-block: var(--space-3xl); background: var(--color-paper-2); }
+.mast__mail { display: inline-block; margin-top: var(--space-lg); color: var(--color-accent); font: 700 clamp(1.25rem, 1.6vw + 0.9rem, 3.25rem)/1.15 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; overflow-wrap: break-word; transition: color var(--dur-short) var(--ease-out); }
+.mast__mail:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.mast__line { margin: var(--space-lg) 0 0; }
+.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+
+/* ---------- phone ---------- */
+@media (max-width: 60rem) {
+  .hero__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .hero__actions { justify-content: flex-start; }
+  .case__grid { grid-template-areas: "head" "links" "shot" "facts"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .sheet { padding: var(--space-2xl); }
+  .sheet__grid { grid-template-columns: minmax(0, 1fr); }
+  .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+}
+@media (max-width: 40rem) {
+  .hero { padding-top: var(--space-lg); }
+  .btn { flex: 1 1 100%; }
+  .hero__shot .shot { aspect-ratio: 4 / 3; object-position: left top; }
+  .sheet { padding: var(--space-lg); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+  .mast__mail { font-size: var(--text-md); }
+}

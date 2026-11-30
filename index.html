@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natalia Gajewska, junior Rails developer in Kraków</title>
+  <meta name="description" content="Natalia Gajewska builds Ruby on Rails apps in Kraków: OscarsMates, her own app with tests and CI, and CloseKnit at Visuality.">
+  <meta property="og:title" content="Natalia Gajewska, junior Rails developer in Kraków">
+  <meta property="og:description" content="OscarsMates, my own Rails app with tests and CI, and CloseKnit at Visuality.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <nav class="container topbar__row" aria-label="Contact">
+      <a class="wordmark" href="#top" aria-label="Natalia Gajewska, back to the top">Natalia Gajewska</a>
+      <ul class="topbar__list">
+        <li><a href="https://github.com/natelia" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/natalia-gajewska-1a2b8131a/" rel="me">LinkedIn</a></li>
+        <li><a href="mailto:natalia.jadwiga.gajewska@gmail.com">natalia.jadwiga.gajewska@gmail.com</a></li>
+        <li>Kraków</li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero container" aria-labelledby="name">
+      <h1 class="hero__name" id="name">Natalia Gajewska</h1>
+      <div class="hero__row">
+        <p class="hero__lede">Junior Rails developer in Kraków. I ship apps with tests and CI.</p>
+        <div class="hero__actions">
+          <a class="btn" href="mailto:natalia.jadwiga.gajewska@gmail.com">Email me</a>
+          <a class="btn btn--quiet" href="https://oscars-mates.kalinka.cat/">Open OscarsMates</a>
+        </div>
+      </div>
+      <figure class="hero__shot">
+        <figcaption>The movies index in OscarsMates, an app I built.</figcaption>
+        <img class="shot" src="img/oscarsmates-movies.webp" width="1280" height="660" fetchpriority="high"
+             alt="OscarsMates movies index: Oscar-nominated films as posters, with search, filters and watched progress">
+      </figure>
+    </section>
+
+    <section class="case container" id="work" aria-labelledby="work-title">
+      <div class="case__grid">
+        <div class="case__head">
+          <h2 class="section-title" id="work-title">OscarsMates, my own Rails app</h2>
+          <p class="case__intro">Track the Oscar-nominated films you watch, and race friends to watch more.</p>
+        </div>
+        <ul class="case__links">
+          <li><a class="link" href="https://oscars-mates.kalinka.cat/">Open the app</a></li>
+          <li><a class="link" href="https://github.com/natelia/OscarsMates">Source on GitHub</a></li>
+          <li><a class="link" href="https://github.com/natelia/OscarsMates#engineering-notes">Engineering notes</a></li>
+        </ul>
+        <figure class="case__shot">
+          <img class="shot" src="img/oscarsmates-ranking.webp" width="1280" height="744" loading="lazy"
+               alt="OscarsMates mates ranking: films watched, minutes and nominations next to friends you follow">
+        </figure>
+        <dl class="facts">
+          <div>
+            <dt>Tests</dt>
+            <dd>About 200 <a class="link" href="https://github.com/natelia/OscarsMates/tree/main/spec">RSpec examples</a>, from models to system specs.</dd>
+          </div>
+          <div>
+            <dt>CI</dt>
+            <dd>RuboCop, Brakeman and the full suite on <a class="link" href="https://github.com/natelia/OscarsMates/actions">every pull request</a>.</dd>
+          </div>
+          <div>
+            <dt>Security</dt>
+            <dd>Remember-me tokens rotate; cookies are httponly and SameSite=Lax.</dd>
+          </div>
+          <div>
+            <dt>Upgrades</dt>
+            <dd>Rails 7.1 to 8.1, with Dependabot on dependencies.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>Rails 8.1, Ruby 3.3, Hotwire, Tailwind CSS, Chart.js.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="desk" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="sheet">
+          <h2 class="section-title" id="experience-title">What I did at Visuality</h2>
+          <div class="sheet__grid">
+            <aside class="sheet__side">
+              <section aria-labelledby="tools-title">
+                <h3 id="tools-title">What I work with</h3>
+                <ul class="ticks">
+                  <li>Ruby</li>
+                  <li>Ruby on Rails</li>
+                  <li>PostgreSQL</li>
+                  <li>Hotwire (Turbo and Stimulus)</li>
+                  <li>Tailwind CSS</li>
+                  <li>RSpec, Minitest, Capybara, FactoryBot</li>
+                  <li>Git and GitHub</li>
+                </ul>
+              </section>
+              <section aria-labelledby="languages-title">
+                <h3 id="languages-title">Languages</h3>
+                <p>English B2, Polish native.</p>
+              </section>
+            </aside>
+            <div class="sheet__main">
+              <article class="entry">
+                <h3>Junior Software Developer, Visuality</h3>
+                <p class="date"><time datetime="2025-08">August 2025</time> to <time datetime="2026-11">November 2026</time></p>
+                <p>I developed <a class="link" href="https://www.closeknit.com/">CloseKnit</a>, a healthcare app in Rails and PostgreSQL, for a US client’s product team. I built Hotwire and Tailwind interfaces on a shared design system, with tests.</p>
+              </article>
+              <article class="entry">
+                <h3>QA and UI review, Agency Toolchest</h3>
+                <p class="date"><time datetime="2023-09">September</time> to <time datetime="2023-10">October 2023</time></p>
+                <p>Quality assurance on a large B2B project for insurance agencies.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about container" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">I learned by building</h2>
+      <p class="statement">My first Ruby was at a Rails Girls workshop in 2023. Mentors kept me going, and two years later I joined a product team.</p>
+      <ol class="log">
+        <li><span class="log__when"><time datetime="2023-06">June 2023</time></span><span>Rails Girls Workshops</span></li>
+        <li><span class="log__when"><time datetime="2023-10">October 2023</time></span><span>First Ruby Friend</span></li>
+        <li><span class="log__when"><time datetime="2023">2023</time> to <time datetime="2024">2024</time></span><span>Personal mentor</span></li>
+        <li><span class="log__when"><time datetime="2024-11">November 2024</time> to <time datetime="2025-04">April 2025</time></span><span>DareIT</span></li>
+        <li><span class="log__when">Courses</span><span>Pragmatic Studio and The Odin Project, full stack</span></li>
+      </ol>
+      <p class="about__now">Today I’m building two more apps of my own, a web app and a mobile app, from planning to tests with AI coding agents.</p>
+    </section>
+
+  </main>
+
+  <footer class="mast" id="contact">
+    <div class="container">
+      <h2 class="section-title">Write to me</h2>
+      <a class="mast__mail" href="mailto:natalia.jadwiga.gajewska@gmail.com">natalia.jadwiga.gajewska@gmail.com</a>
+      <p class="mast__line">Based in Kraków, open to remote work.</p>
+      <ul class="mast__links">
+        <li><a class="link" href="https://github.com/natelia" rel="me">GitHub</a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/natalia-gajewska-1a2b8131a/" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

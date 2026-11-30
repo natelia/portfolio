@@ -3,7 +3,7 @@
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no logged build to rotate against, so the variety is argued on the page: the work comes before any figure, the record after it, and no section repeats a composition */
 /* Hallmark · waive 49b · the mast's mail address breaks after the @ into two lines on a 375 screen · an address cannot shorten and the owner's CV prints it whole */
-/* Hallmark · answered F8 · pane and step are the two halves of one pinned chapter, both keyed to the same --case timeline of scroll-choreography 1 */
+/* Hallmark · answered F8 · pane, step and the progress line are three parts of one pinned chapter, all keyed to the same --case timeline of scroll-choreography 1 */
 /* Hallmark · hero-review: in-thread · 1 finding, the pause control hung 18px under the recording · 1 resolved */
 /* Hallmark · finish-review: in-thread · 1 finding, the RSpec count prints in the facts and again in the figures (69 allows two) · 0 resolved, 1 left to the owner · gap: none. Measured, not viewed: this session's model reads no images */
 @import url("./tokens.css");
@@ -78,29 +78,35 @@ html:not(.js) [data-loop-toggle] { display: none; }
 @media (min-width: 48rem) {
   .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "intro intro" "s1 p1" "s2 p2" "s3 p3" "links links"; align-items: center; row-gap: var(--space-2xl); padding-block: var(--section-gap); }
 }
-/* Moving, where scroll-driven animations run: the chapter pins for two screens, and the track's own timeline hands each step and each screen its third. A narrow window stacks the screen above the steps; a wide one sets them side by side. */
+/* Moving, where scroll-driven animations run: the chapter pins for less than two screens; its own timeline hands the turn to each step and each screen in turn, and fills the progress line. One step reads at a time, at full contrast. A narrow window sets the screen above the step; a wide one beside it. */
+.case__steps { display: contents; }
+.case__progress { display: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-    .case__track { min-height: 300vh; view-timeline: --case block; }
-    .case__stage { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "media" "s1" "s2" "s3" "links"; align-content: center; align-items: start; row-gap: var(--space-lg); padding-block: var(--space-lg); }
-    .case__media { display: block; grid-area: media; position: relative; align-self: start; aspect-ratio: 16 / 9; max-height: 40svh; }
-    .pane { position: absolute; inset: 0; opacity: 0; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .case__track { min-height: 240vh; view-timeline: --case block; }
+    .case__stage { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "progress" "media" "steps" "links"; align-content: center; align-items: start; row-gap: var(--space-lg); padding-block: var(--space-lg); }
+    .case__progress { display: block; grid-area: progress; width: 128px; height: 2px; background: var(--color-rule); overflow: hidden; }
+    .case__progress span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; animation: case-progress linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .case__media { display: block; grid-area: media; position: relative; align-self: start; width: 100%; aspect-ratio: 16 / 9; max-height: 40svh; }
+    .pane { position: absolute; inset: 0; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
     .pane img { height: 100%; }
     .pane:nth-child(1) { animation-name: case-screen-1; } .pane:nth-child(2) { animation-name: case-screen-2; } .pane:nth-child(3) { animation-name: case-screen-3; }
-    .step { opacity: 0.55; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .case__steps { display: grid; grid-area: steps; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+    .step { grid-area: 1 / 1; margin: 0; padding-top: 0; border-top: 0; color: var(--color-ink); font-size: var(--text-xl); line-height: 1.35; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
     .step--1 { animation-name: case-step-1; } .step--2 { animation-name: case-step-2; } .step--3 { animation-name: case-step-3; }
   }
   @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
-    .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title media" "intro media" "s1 media" "s2 media" "s3 media" "links media"; grid-template-rows: auto auto 1fr 1fr 1fr auto; align-items: center; row-gap: var(--space-md); padding-block: var(--space-2xl); }
+    .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title media" "intro media" "progress media" "steps media" "links media"; grid-template-rows: auto auto auto 1fr auto; align-items: start; row-gap: var(--space-lg); padding-block: var(--space-2xl); }
     .case__media { align-self: center; max-height: none; }
   }
 }
-@keyframes case-step-1 { from, 29% { opacity: 1; } 34%, to { opacity: 0.55; } }
-@keyframes case-step-2 { from, 29% { opacity: 0.55; } 34%, 62% { opacity: 1; } 67%, to { opacity: 0.55; } }
-@keyframes case-step-3 { from, 62% { opacity: 0.55; } 67%, to { opacity: 1; } }
-@keyframes case-screen-1 { from, 29% { opacity: 1; transform: none; } 34%, to { opacity: 0; transform: scale(1.03); } }
-@keyframes case-screen-2 { from, 29% { opacity: 0; transform: scale(1.03); } 34%, 62% { opacity: 1; transform: none; } 67%, to { opacity: 0; transform: scale(1.03); } }
-@keyframes case-screen-3 { from, 62% { opacity: 0; transform: scale(1.03); } 67%, to { opacity: 1; transform: none; } }
+@keyframes case-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes case-step-1 { from, 28% { opacity: 1; transform: none; } 33%, to { opacity: 0; transform: translateY(-8px); } }
+@keyframes case-step-2 { from, 28% { opacity: 0; transform: translateY(12px); } 34%, 61% { opacity: 1; transform: none; } 66%, to { opacity: 0; transform: translateY(-8px); } }
+@keyframes case-step-3 { from, 61% { opacity: 0; transform: translateY(12px); } 67%, to { opacity: 1; transform: none; } }
+@keyframes case-screen-1 { from, to { opacity: 1; } }
+@keyframes case-screen-2 { from, 28% { opacity: 0; transform: scale(1.03); } 34%, to { opacity: 1; transform: none; } }
+@keyframes case-screen-3 { from, 61% { opacity: 0; transform: scale(1.03); } 67%, to { opacity: 1; transform: none; } }
 
 /* ---------- the record: five facts as rows, a hairline between each ---------- */
 .facts { display: grid; margin: 0; padding-bottom: var(--section-gap); }

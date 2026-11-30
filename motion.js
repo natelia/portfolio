@@ -4,6 +4,11 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
 
+  /* 0. Lines that rise: each marked element, and each cell of the facts, gets its text wrapped in a mask, so it can rise into place on the same reveal. */
+  const mask = (el) => { el.innerHTML = '<span class="rise"><span class="rise__in">' + el.innerHTML + '</span></span>'; };
+  for (const el of document.querySelectorAll('[data-rise]')) { mask(el); el.classList.add('rise-only'); }
+  for (const cell of document.querySelectorAll('.facts dl dt, .facts dl dd')) mask(cell);
+
   /* 1. One reveal: each marked block arrives once, when a tenth of the viewport is past its top. */
   const reveal = new IntersectionObserver((entries) => {
     for (const entry of entries) {

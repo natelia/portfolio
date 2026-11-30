@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="media/om-movies-poster.webp">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,16 +29,16 @@
   <main id="main" tabindex="-1">
 
     <section class="hero container" id="top" aria-labelledby="name">
-      <h1 class="hero__name" id="name" data-reveal style="--i: 0">Natalia Gajewska</h1>
-      <p class="hero__lead" data-reveal style="--i: 1">Junior Rails developer in Kraków. <span class="claim-line"><span class="claim">I ship apps with tests and CI.</span></span></p>
-      <div class="hero__actions" data-reveal style="--i: 2">
+      <h1 class="hero__name" id="name" data-reveal data-rise style="--i: 0">Natalia Gajewska</h1>
+      <p class="hero__lead rise-only" data-reveal style="--i: 1"><span class="rise"><span class="rise__in">Junior Rails developer in Kraków.</span></span><span class="claim-line rise"><span class="claim rise__in" style="--i: 2">I ship apps with tests and CI.</span></span></p>
+      <div class="hero__actions" data-reveal style="--i: 3">
         <a class="btn" href="mailto:natalia.jadwiga.gajewska@gmail.com">Email me</a>
         <a class="btn btn--quiet" href="https://oscars-mates.kalinka.cat/">Open OscarsMates</a>
       </div>
     </section>
 
     <section class="showcase container" aria-label="OscarsMates, running">
-      <figure class="showcase__frame" data-loop data-reveal style="--i: 3">
+      <figure class="showcase__frame" data-loop data-reveal style="--i: 4">
         <div class="showcase__video">
           <video muted loop playsinline preload="auto" poster="media/om-movies-poster.webp" aria-label="OscarsMates movies index, recorded from the live app">
             <source src="media/om-movies-loop.webm" type="video/webm">
@@ -53,7 +53,7 @@
     <section class="case" id="work" aria-labelledby="work-title">
       <div class="case__track container" data-scene-track>
         <div class="case__stage">
-          <h2 class="case__title" id="work-title" data-reveal style="--i: 0">OscarsMates, my own Rails app</h2>
+          <h2 class="case__title" id="work-title" data-reveal data-rise style="--i: 0">OscarsMates, my own Rails app</h2>
           <p class="case__intro" data-reveal style="--i: 1">Track the Oscar-nominated films you watch, and race friends to watch more.</p>
           <div class="case__progress" aria-hidden="true"><span></span></div>
 
@@ -87,7 +87,7 @@
       </div>
 
       <div class="facts container">
-        <h3 id="how-title" data-reveal style="--i: 0">How I built it</h3>
+        <h3 id="how-title" data-reveal data-rise style="--i: 0">How I built it</h3>
         <dl aria-labelledby="how-title">
           <div data-reveal style="--i: 1">
             <dt>Tests</dt>
@@ -114,10 +114,10 @@
     </section>
 
     <section class="band" aria-labelledby="tools-title">
-      <div class="container" data-reveal>
+      <div class="container">
         <div class="band__head">
-          <h2 id="tools-title">What I work with</h2>
-          <dl class="stats">
+          <h2 id="tools-title" data-reveal data-rise>What I work with</h2>
+          <dl class="stats" data-reveal style="--i: 1">
             <div>
               <dt>Months on a product team</dt>
               <dd><span data-count="15">15</span></dd>
@@ -125,15 +125,15 @@
           </dl>
         </div>
         <ul class="tools">
-          <li>Ruby</li>
-          <li>Ruby on Rails</li>
-          <li>PostgreSQL</li>
-          <li>Hotwire (Turbo and Stimulus)</li>
-          <li>Tailwind CSS</li>
-          <li>RSpec, Minitest, Capybara, FactoryBot</li>
-          <li>Git and GitHub</li>
+          <li data-reveal data-rise>Ruby</li>
+          <li data-reveal data-rise style="--i: 0.5">Ruby on Rails</li>
+          <li data-reveal data-rise style="--i: 1">PostgreSQL</li>
+          <li data-reveal data-rise style="--i: 1.5">Hotwire (Turbo and Stimulus)</li>
+          <li data-reveal data-rise style="--i: 2">Tailwind CSS</li>
+          <li data-reveal data-rise style="--i: 2.5">RSpec, Minitest, Capybara, FactoryBot</li>
+          <li data-reveal data-rise style="--i: 3">Git and GitHub</li>
         </ul>
-        <section class="languages" aria-labelledby="languages-title">
+        <section class="languages" aria-labelledby="languages-title" data-reveal style="--i: 4">
           <h3 id="languages-title">Languages</h3>
           <p>English B2, Polish native.</p>
         </section>
@@ -142,17 +142,17 @@
 
     <section class="work container" id="experience" aria-labelledby="experience-title">
       <div class="work__grid">
-        <div class="work__head" data-reveal>
-          <h2 id="experience-title">My experience</h2>
+        <div class="work__head">
+          <h2 id="experience-title" data-reveal data-rise>My experience</h2>
         </div>
         <div class="work__list">
           <article class="entry" data-reveal style="--i: 0">
-            <h3>Junior Software Developer, Visuality</h3>
+            <h3 data-rise>Junior Software Developer, Visuality</h3>
             <p class="date"><time datetime="2025-08">August 2025</time> to <time datetime="2026-11">November 2026</time></p>
             <p>I developed <a class="link" href="https://www.closeknit.com/">CloseKnit</a>, a healthcare app in Rails and PostgreSQL, for a US client’s product team. I built Hotwire and Tailwind interfaces on a shared design system, with tests.</p>
           </article>
           <article class="entry" data-reveal style="--i: 1">
-            <h3>QA and UI review, Agency Toolchest</h3>
+            <h3 data-rise>QA and UI review, Agency Toolchest</h3>
             <p class="date"><time datetime="2023-09">September</time> to <time datetime="2023-10">October 2023</time></p>
             <p>Quality assurance on a large B2B project for insurance agencies.</p>
           </article>
@@ -161,9 +161,9 @@
     </section>
 
     <section class="about container" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" data-reveal>I learned by building</h2>
-      <p class="statement" data-reveal style="--i: 1">My first Ruby was at a Rails Girls workshop in 2023. Mentors kept me going, and two years later I joined a product team.</p>
-      <ol class="log" data-reveal>
+      <h2 id="about-title" data-reveal data-rise>I learned by building</h2>
+      <p class="statement" data-reveal data-rise style="--i: 1">My first Ruby was at a Rails Girls workshop in 2023. Mentors kept me going, and two years later I joined a product team.</p>
+      <ol class="log">
         <li><span class="log__when"><time datetime="2023-06">June 2023</time></span><span>Rails Girls Workshops</span></li>
         <li><span class="log__when"><time datetime="2023-10">October 2023</time></span><span>First Ruby Friend</span></li>
         <li><span class="log__when"><time datetime="2023">2023</time> to <time datetime="2024">2024</time></span><span>Personal mentor</span></li>
@@ -177,8 +177,8 @@
 
   <footer class="mast" id="contact">
     <div class="container">
-      <h2 data-reveal>Write to me</h2>
-      <a class="mast__mail" data-reveal style="--i: 1" href="mailto:natalia.jadwiga.gajewska@gmail.com">natalia.jadwiga.gajewska<wbr>@gmail.com</a>
+      <h2 data-reveal data-rise>Write to me</h2>
+      <a class="mast__mail" data-reveal data-rise style="--i: 1" href="mailto:natalia.jadwiga.gajewska@gmail.com">natalia.jadwiga.gajewska<wbr>@gmail.com</a>
       <p class="mast__line" data-reveal style="--i: 2">Based in Kraków, open to remote work.</p>
       <ul class="mast__links" data-reveal style="--i: 3">
         <li><a class="link" href="https://github.com/natelia" rel="me">GitHub</a></li>
@@ -186,6 +186,6 @@
       </ul>
     </div>
   </footer>
-  <script src="motion.js"></script>
+  <script src="motion.js?v=23"></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no logged build to rotate against, so the variety is argued on the page: the work comes before any figure, the record after it, and no section repeats a composition */
 /* Hallmark · waive 49b · the mast's mail address breaks after the @ into two lines on a 375 screen · an address cannot shorten and the owner's CV prints it whole */
-/* Hallmark · answered F8 · pane, step and the progress line are three parts of one pinned chapter, all keyed to the same --case timeline of scroll-choreography 1 */
+/* Hallmark · answered F8 · pane, step and the progress line are three parts of one pinned chapter, all keyed to the same --case timeline; and, at the owner's ask for motion on every screen, the record's spine on its own --record timeline, one screen away */
+/* Hallmark · dismissed 23 · the fold's accent is the one filled button and the claim, about 1% of the screen; the rest of what the lint reads as accent is the recording's own posters */
 /* Hallmark · hero-review: in-thread · 1 finding, the pause control hung 18px under the recording · 1 resolved */
 /* Hallmark · finish-review: in-thread · 1 finding, the RSpec count prints in the facts and again in the figures (69 allows two) · 0 resolved, 1 left to the owner · gap: none. Measured, not viewed: this session's model reads no images */
 @import url("./tokens.css");
@@ -17,6 +18,13 @@ body[data-scene="case"] { background: var(--color-scene); }
 .js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 40ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- lines that rise: a marked element's text starts below its own mask and rises into place once, on the same trigger and stagger as the reveal. The mask keeps an eighth of an em under the line, so descenders and focus rings survive it. ---------- */
+.js [data-reveal].rise-only { opacity: 1; transform: none; }
+.js .rise { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.js .rise__in { display: block; min-width: 0; transform: translateY(var(--rise-from, 120%)); transition: transform var(--dur-rise) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .is-in .rise__in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rise__in { transform: none; transition: none; } }
 
 /* ---------- nav: the wordmark at one edge, the three ways to reach her at the other ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -118,6 +126,11 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .js .facts dl > div { border-top-color: transparent; }
 .js .facts dl > div::before { position: absolute; inset: -1px 0 auto 0; height: var(--rule-hair); background: var(--color-rule-scene); content: ""; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-long) var(--ease-in-out); transition-delay: calc(var(--i, 0) * 40ms); pointer-events: none; }
 .js .facts dl > div.is-in::before { transform: scaleX(1); }
+@media (min-width: 40.02rem) {
+  /* Wider than a phone, each label and sentence rise from below their own cells while the hairline draws; the row itself stays put. */
+  .js .facts dl > div[data-reveal] { opacity: 1; transform: none; }
+  .js .facts .rise__in { --rise-from: 4.6em; transition-delay: calc(var(--i, 0) * 30ms); }
+}
 .facts dt { grid-column: 1 / 5; color: var(--color-ink); font-weight: 700; font-size: var(--text-lg); line-height: 1.45; }
 .facts dd { grid-column: 6 / 13; margin: 0; max-width: 60ch; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
 
@@ -135,11 +148,13 @@ html:not(.js) [data-loop-toggle] { display: none; }
 /* A figure that counts stays blank until it starts, so the final value never flashes before the zero. Without the script, under reduced motion and on paper it stands at its value. */
 [data-count] { transition: opacity var(--dur-short) var(--ease-out); }
 @media (prefers-reduced-motion: no-preference) { .js [data-count]:not(.is-counting) { opacity: 0; } }
-@media print { .js [data-reveal], .js [data-count] { opacity: 1 !important; transform: none !important; } .js .facts dl > div::before { transform: scaleX(1) !important; } }
+@media print { .js [data-reveal], .js [data-count] { opacity: 1 !important; transform: none !important; } .js .facts dl > div::before { transform: scaleX(1) !important; } .js .rise__in { transform: none !important; } .log__when { opacity: 1 !important; } }
 .stats dt { margin-top: var(--space-md); color: var(--color-on-ink); }
 .tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-2xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
 .tools li { position: relative; padding-left: var(--space-lg); }
 .tools li::before { position: absolute; left: 0; color: var(--color-paper); content: "›"; }
+.js .tools li::before { opacity: 0; transition: opacity var(--dur-short) var(--ease-out) 240ms; }
+.js .tools li.is-in::before { opacity: 1; }
 .languages { margin-top: var(--space-2xl); }
 .languages p { margin-top: var(--space-xs); }
 
@@ -161,6 +176,23 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .log li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
 .log__when { grid-column: 1 / 4; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .log li > span:last-child { grid-column: 4 / 13; }
+/* ---------- the record draws itself: a spine grows down the list's left edge as the list passes through the screen, and each date lights as the spine reaches it. Without scroll-driven animation, on a phone and under reduced motion, the record stands plain. ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40.02rem) {
+    .log { position: relative; padding-left: var(--space-xl); view-timeline: --record block; }
+    .log::before, .log::after { position: absolute; left: 0; top: 0.5em; bottom: 0.5em; width: 3px; content: ""; }
+    .log::before { background: var(--color-rule); }
+    .log::after { background: var(--color-accent); transform: scaleY(0); transform-origin: top center; animation: record-grow linear both; animation-timeline: --record; animation-range: cover 0% cover 55%; }
+    .log__when { opacity: 0.45; animation: record-date linear both; animation-timeline: --record; }
+    .log li:nth-child(1) .log__when { animation-range: cover 0% cover 11%; }
+    .log li:nth-child(2) .log__when { animation-range: cover 11% cover 22%; }
+    .log li:nth-child(3) .log__when { animation-range: cover 22% cover 33%; }
+    .log li:nth-child(4) .log__when { animation-range: cover 33% cover 44%; }
+    .log li:nth-child(5) .log__when { animation-range: cover 44% cover 55%; }
+  }
+}
+@keyframes record-grow { to { transform: scaleY(1); } }
+@keyframes record-date { to { opacity: 1; } }
 .about__now { margin-top: var(--space-2xl); max-width: 50ch; }
 
 /* ---------- the close: a mast, the mail set large ---------- */
@@ -187,4 +219,5 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .facts dl > div { display: block; padding-block: var(--space-md); }
   .facts dt, .facts dd { display: inline; font-size: var(--text-lead); }
   .facts dt::after { content: ". "; }
+  .facts .rise, .facts .rise__in { display: contents; }
 }

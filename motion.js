@@ -14,15 +14,16 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   for (const el of document.querySelectorAll('[data-reveal]')) reveal.observe(el);
 
-  /* 2. The canvas: paper by default, the indigo tint while the work chapter fills the middle of the screen. A threshold, never a scrub. */
+  /* 2. The canvas: paper by default, the indigo tint while the work chapter fills the middle of the screen, its five facts included, so they keep the chapter's canvas until the ink band takes over. A threshold, never a scrub. */
   const track = document.querySelector('[data-scene-track]');
   if (track) {
+    const chapter = track.closest('.case') || track;
     const scene = new IntersectionObserver((entries) => {
       const on = entries.some((entry) => entry.isIntersecting);
       if (on) document.body.dataset.scene = 'case';
       else delete document.body.dataset.scene;
     }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
-    scene.observe(track);
+    scene.observe(chapter);
   }
 
   /* 3. A loop that can pause: still until seen, still under reduced motion and off-screen, still on hover and focus, and a visible control. */

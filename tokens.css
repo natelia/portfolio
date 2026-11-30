@@ -66,6 +66,8 @@
   --color-accent-ink: oklch(99% 0.006 285);
   --color-focus: oklch(46.2% 0.242 275);
   --color-scene: oklch(94.5% 0.035 275);
+  /* A hairline that still shows on the scene: the paper rule is as light as the tint. */
+  --color-rule-scene: oklch(88% 0.03 275);
 
   --font-display: "Archivo", system-ui, "Segoe UI", Arial, sans-serif;
   --font-body: "Lato", "Segoe UI", Arial, sans-serif;

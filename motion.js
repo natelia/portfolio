@@ -26,7 +26,31 @@
     scene.observe(chapter);
   }
 
-  /* 3. A loop that can pause: still until seen, still under reduced motion and off-screen, still on hover and focus, and a visible control. */
+  /* 3. Figures that count: from zero to the number already in the markup, once, when the figure is mostly on screen, and blank until then. The markup keeps the final value, so the page is right without the script and under reduced motion. */
+  if (!reduce) {
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const count = new IntersectionObserver((entries, io) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        if (!Number.isFinite(target) || target <= 0) continue;
+        el.classList.add('is-counting');
+        const start = performance.now();
+        const step = (now) => {
+          const k = Math.min(1, (now - start) / 1400);
+          el.textContent = k < 1 ? String(Math.round(target * easeOut(k))) : String(target);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      }
+    }, { threshold: 0.6 });
+    for (const el of document.querySelectorAll('[data-count]')) count.observe(el);
+  }
+
+  /* 4. A loop that can pause: still until seen, still under reduced motion and off-screen, still on hover and focus, and a visible control. */
   for (const el of document.querySelectorAll('[data-loop]')) {
     const btn = el.querySelector('[data-loop-toggle]');
     if (!btn) continue;

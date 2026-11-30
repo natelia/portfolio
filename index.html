@@ -86,26 +86,26 @@
         </div>
       </div>
 
-      <div class="facts container" data-reveal>
-        <h3 id="how-title">How I built it</h3>
+      <div class="facts container">
+        <h3 id="how-title" data-reveal style="--i: 0">How I built it</h3>
         <dl aria-labelledby="how-title">
-          <div>
+          <div data-reveal style="--i: 1">
             <dt>Tests</dt>
-            <dd>About 200 <a class="link" href="https://github.com/natelia/OscarsMates/tree/main/spec">RSpec examples</a>, from models to system specs.</dd>
+            <dd>About 200 <a class="link" href="https://github.com/natelia/OscarsMates/tree/main/spec">automated checks</a>, from one model at a time to a real browser clicking through the app.</dd>
           </div>
-          <div>
+          <div data-reveal style="--i: 2">
             <dt>CI</dt>
             <dd>RuboCop, Brakeman and the full suite on <a class="link" href="https://github.com/natelia/OscarsMates/actions">every pull request</a>.</dd>
           </div>
-          <div>
+          <div data-reveal style="--i: 3">
             <dt>Security</dt>
             <dd>Remember-me tokens rotate; cookies are httponly and SameSite=Lax.</dd>
           </div>
-          <div>
+          <div data-reveal style="--i: 4">
             <dt>Upgrades</dt>
             <dd>Rails 7.1 to 8.1, with Dependabot on dependencies.</dd>
           </div>
-          <div>
+          <div data-reveal style="--i: 5">
             <dt>Stack</dt>
             <dd>Rails 8.1, Ruby 3.3, Hotwire, Tailwind CSS, Chart.js.</dd>
           </div>
@@ -118,16 +118,12 @@
         <h2 id="tools-title">What I work with</h2>
         <dl class="stats">
           <div>
-            <dt>RSpec examples, from models to system specs</dt>
-            <dd>About 200</dd>
-          </div>
-          <div>
             <dt>Merged pull requests</dt>
-            <dd>128</dd>
+            <dd><span data-count="128">128</span></dd>
           </div>
           <div>
             <dt>Months on a product team</dt>
-            <dd>15</dd>
+            <dd><span data-count="15">15</span></dd>
           </div>
         </dl>
         <ul class="tools">

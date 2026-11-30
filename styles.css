@@ -112,18 +112,26 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .facts { padding-bottom: var(--section-gap); }
 .facts h3 { margin-bottom: var(--space-xl); font-size: var(--text-xl); }
 .facts dl { margin: 0; }
-.facts dl > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-scene); }
+.facts dl > div { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-scene); }
 .facts dl > div:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-scene); }
+/* Each row takes the page's one reveal, and its hairline draws from the left as the row arrives, 40ms apart. Without the script the rule is simply there. */
+.js .facts dl > div { border-top-color: transparent; }
+.js .facts dl > div::before { position: absolute; inset: -1px 0 auto 0; height: var(--rule-hair); background: var(--color-rule-scene); content: ""; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-long) var(--ease-in-out); transition-delay: calc(var(--i, 0) * 40ms); pointer-events: none; }
+.js .facts dl > div.is-in::before { transform: scaleX(1); }
 .facts dt { grid-column: 1 / 5; color: var(--color-ink); font-weight: 700; font-size: var(--text-lg); line-height: 1.45; }
 .facts dd { grid-column: 6 / 13; margin: 0; max-width: 60ch; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
 
 /* ---------- what I work with: the figures and the tools on ink ---------- */
 .band { padding-block: var(--section-gap-s); background: var(--color-ink); color: var(--color-on-ink); }
 .band h2 { color: var(--color-paper); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--space-2xl) 0 0; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: var(--space-2xl) 0 0; }
 .stats > div { display: flex; flex-direction: column-reverse; align-items: flex-start; padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule-dark); }
 .stats > div:first-child { padding-left: 0; border-left: 0; }
 .stats dd { margin: 0; color: var(--color-paper); font: 700 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+/* A figure that counts stays blank until it starts, so the final value never flashes before the zero. Without the script, under reduced motion and on paper it stands at its value. */
+[data-count] { transition: opacity var(--dur-short) var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) { .js [data-count]:not(.is-counting) { opacity: 0; } }
+@media print { .js [data-reveal], .js [data-count] { opacity: 1 !important; transform: none !important; } .js .facts dl > div::before { transform: scaleX(1) !important; } }
 .stats dt { margin-top: var(--space-md); color: var(--color-on-ink); }
 .tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-2xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
 .tools li { position: relative; padding-left: var(--space-lg); }

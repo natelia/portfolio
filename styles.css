@@ -153,8 +153,6 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-2xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
 .tools li { position: relative; padding-left: var(--space-lg); }
 .tools li::before { position: absolute; left: 0; color: var(--color-paper); content: "›"; }
-.js .tools li::before { opacity: 0; transition: opacity var(--dur-short) var(--ease-out) 240ms; }
-.js .tools li.is-in::before { opacity: 1; }
 .languages { margin-top: var(--space-2xl); }
 .languages p { margin-top: var(--space-xs); }
 

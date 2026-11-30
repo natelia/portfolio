@@ -183,4 +183,8 @@ html:not(.js) [data-loop-toggle] { display: none; }
 }
 @media (max-width: 40rem) {
   .hero__actions .btn { flex: 1 1 100%; }
+  /* On a phone each fact folds into one paragraph: the label bold at its head, then its sentence, a step smaller and tighter than the rows on paper. */
+  .facts dl > div { display: block; padding-block: var(--space-md); }
+  .facts dt, .facts dd { display: inline; font-size: var(--text-lead); }
+  .facts dt::after { content: ". "; }
 }

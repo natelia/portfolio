@@ -235,7 +235,7 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .hero__actions { flex-wrap: nowrap; }
   .hero__actions .btn { flex: 1 1 auto; padding-inline: clamp(var(--space-sm), 3vw, var(--space-lg)); font-size: 15px; }
   /* The chapter's three links stay on one line too. */
-  .case__links { flex-wrap: nowrap; gap: var(--space-xs); font-size: clamp(0.75rem, 3.5vw, 1rem); }
+  .case__links { flex-wrap: nowrap; justify-content: center; gap: var(--space-xs); font-size: clamp(0.75rem, 3.5vw, 1rem); }
   .case__links .link { white-space: nowrap; }
   /* On a phone each fact folds into one paragraph: the label bold at its head, then its sentence, a step smaller and tighter than the rows on paper. */
   .facts dl > div { display: block; padding-block: var(--space-md); }
@@ -257,10 +257,10 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .case__slider .step { margin-top: var(--space-md); padding-top: 0; border-top: 0; color: var(--color-ink); }
   .case__progress { grid-area: progress; display: block; width: 128px; height: 2px; margin-top: var(--space-sm); background: var(--color-rule); overflow: hidden; }
   .case__progress span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; }
-  .case__tabs { grid-area: tabs; display: flex; gap: var(--space-xs); margin-top: var(--space-sm); }
+  .case__tabs { grid-area: tabs; display: flex; justify-content: center; gap: var(--space-xs); margin-top: var(--space-sm); }
   .case__tab { position: relative; min-height: 44px; padding: 0 var(--space-sm); border: 0; background: none; color: var(--color-ink-2); font: 700 var(--text-md)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
-  .case__tab::after { position: absolute; left: var(--space-sm); right: var(--space-sm); bottom: 6px; height: 2px; background: var(--color-rule); content: ""; }
-  .case__tab[aria-selected="true"] { color: var(--color-ink); }
+  .case__tab::after { position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--color-rule); content: ""; }
+  .case__tab[aria-selected="true"] { color: var(--color-accent); }
   .case__tab[aria-selected="true"]::after { background: var(--color-accent); }
   .case__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   html:not(.js) .case__tabs { display: none; }

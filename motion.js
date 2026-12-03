@@ -86,7 +86,7 @@
     const step = () => el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
     const sync = () => {
       const max = el.scrollWidth - el.clientWidth;
-      const index = Math.min(tabs.length - 1, Math.round(el.scrollLeft / step()));
+      const index = el.clientWidth ? Math.min(tabs.length - 1, Math.round(el.scrollLeft / step())) : 0;
       if (line) line.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, el.scrollLeft / max) : 0).toFixed(4) + ')';
       tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === index)));
     };
@@ -94,6 +94,7 @@
       el.scrollTo({ left: Number(tab.dataset.slideTo) * step(), behavior: reduce ? 'auto' : 'smooth' });
     }));
     el.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
     sync();
   }
 })();

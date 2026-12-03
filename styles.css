@@ -166,10 +166,10 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .date { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .entry p { margin-top: var(--space-md); }
 
-/* CloseKnit, the main job: its name as large as the section's, the role and dates under it, then what it is and the features I took on, as rows */
-.job__name { font-size: var(--text-section); }
-.job__role { margin-top: var(--space-sm); font-weight: 700; }
-.job__what { margin-top: var(--space-lg); max-width: 55ch; font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
+/* The main job, in the order a CV reads it: the title and the company set large, the dates, then the project named in the display face, what it is, and the features I took on, as rows */
+.job__title { font-size: var(--text-2xl); }
+.job__project { margin-top: var(--space-lg); font: 700 var(--text-xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
+.job__what { margin-top: var(--space-md); max-width: 55ch; font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
 .job__list { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
 .job__list li { padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-lg); line-height: 1.45; }
 .job__list li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }

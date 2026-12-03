@@ -166,6 +166,18 @@ html:not(.js) [data-loop-toggle] { display: none; }
 .date { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .entry p { margin-top: var(--space-md); }
 
+/* ---------- what the people I worked with say: one quote set large, three beside each other under hairlines, each with its author ---------- */
+.voices { padding-top: var(--section-gap); }
+.voice { margin: 0; --rise-from: 40%; }
+.voice blockquote { margin: 0; }
+.voice--lead p { max-width: 36ch; font: italic 300 var(--text-2xl)/1.3 var(--font-body); color: var(--color-ink); }
+.voice figcaption { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }
+.voice--lead figcaption { max-width: 52ch; font-size: var(--text-md); }
+.voices__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin-top: var(--space-2xl); }
+.voices__grid .voice { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.voices__grid .voice p { max-width: 40ch; font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); }
+.voices__more { margin-top: var(--space-2xl); }
+
 /* ---------- I learned by building: a statement, then the dated record ---------- */
 .about { padding-top: var(--section-gap-l); }
 .statement { max-width: 26ch; font: italic 300 var(--text-3xl)/1.25 var(--font-body); color: var(--color-ink); }
@@ -205,6 +217,7 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .facts dl > div, .work__grid, .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
   .facts dt, .facts dd, .work__head, .work__list, .log__when, .log li > span:last-child { grid-column: 1 / -1; }
   .work__head { margin-bottom: var(--space-xl); }
+  .voices__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .band__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .band__head h2, .band__head .stats { grid-column: 1 / -1; }
   .stats { grid-template-columns: minmax(0, 1fr); }
@@ -218,4 +231,5 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .facts dt, .facts dd { display: inline; font-size: var(--text-lead); }
   .facts dt::after { content: ". "; }
   .facts .rise, .facts .rise__in { display: contents; }
+  .voice--lead p { font-size: var(--text-xl); }
 }

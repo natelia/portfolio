@@ -2,7 +2,6 @@
  * paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Archivo · body: Lato · hero: Banner, the name and one sentence over half the screen, the recording as the first section · nav: edge-aligned bar, the wordmark and three contact links · footer: a mast, the wordmark over the mail · signature: the OscarsMates screens changing while the chapter holds still, on a canvas that tints toward indigo
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no logged build to rotate against, so the variety is argued on the page: the work comes before any figure, the record after it, and no section repeats a composition */
-/* Hallmark · waive 49b · the mast's mail address breaks after the @ into two lines on a 375 screen · an address cannot shorten and the owner's CV prints it whole */
 /* Hallmark · answered F8 · pane, step and the progress line are three parts of one pinned chapter, all keyed to the same --case timeline; and, at the owner's ask for motion on every screen, the record's spine on its own --record timeline, one screen away */
 /* Hallmark · dismissed 23 · the fold's accent is the one filled button and the claim, about 1% of the screen; the rest of what the lint reads as accent is the recording's own posters */
 /* Hallmark · hero-review: in-thread · 1 finding, the pause control hung 18px under the recording · 1 resolved */
@@ -207,7 +206,8 @@ html:not(.js) [data-loop-toggle] { display: none; }
 
 /* ---------- the close: a mast, the mail set large ---------- */
 .mast { margin-top: var(--section-gap-l); padding-block: var(--space-3xl); background: var(--color-paper-2); }
-.mast__mail { display: block; width: fit-content; max-width: 100%; margin-top: var(--space-lg); color: var(--color-accent); font: 700 clamp(1.5rem, 4.2vw + 0.5rem, 3.75rem)/1.15 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; overflow-wrap: break-word; transition: color var(--dur-short) var(--ease-out); }
+/* The address is 17.9em wide in Archivo 700, so its size is whatever keeps it on one line inside the container (18.2em leaves a margin); it never wraps. */
+.mast__mail { display: block; width: fit-content; max-width: 100%; margin-top: var(--space-lg); color: var(--color-accent); font-family: var(--font-display); font-weight: 700; font-size: min(3.75rem, calc((100vw - 2 * var(--gutter)) / 18.2)); line-height: 1.15; letter-spacing: var(--tracking-display); white-space: nowrap; text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
 .mast__mail:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .mast__line { margin-top: var(--space-lg); }
 .mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }

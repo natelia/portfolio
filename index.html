@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="media/om-movies-poster.webp">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,11 +37,9 @@
       </div>
     </section>
 
-    <section class="client" aria-labelledby="client-title">
+    <section class="client" aria-label="CloseKnit, my commercial work">
       <div class="container client__row">
-        <h2 id="client-title" data-reveal data-rise style="--i: 4">CloseKnit</h2>
-        <p data-reveal style="--i: 5">A healthcare platform for a US client. I built its features for fifteen months as a junior developer at Visuality.</p>
-        <a class="link client__more" data-reveal style="--i: 5" href="#experience">What I did there</a>
+        <p data-reveal style="--i: 4">Fifteen months on <a class="link" href="#experience">CloseKnit</a>, a healthcare platform for a US client.</p>
       </div>
     </section>
 
@@ -154,10 +152,16 @@
           <h2 id="experience-title" data-reveal data-rise>My experience</h2>
         </div>
         <div class="work__list">
-          <article class="entry" data-reveal style="--i: 0">
-            <h3>Junior Software Developer, Visuality</h3>
-            <p class="date"><time datetime="2025-08">August 2025</time> to <time datetime="2026-11">November 2026</time></p>
-            <p>I developed <a class="link" href="https://www.closeknit.com/">CloseKnit</a>, a healthcare app in Rails and PostgreSQL, for a US client’s product team. I built Hotwire and Tailwind interfaces on a shared design system, with tests.</p>
+          <article class="job rise-only" data-reveal>
+            <h3 class="job__name" data-rise>CloseKnit</h3>
+            <p class="job__role" data-reveal style="--i: 1">Junior Software Developer at Visuality, <span class="date"><time datetime="2025-08">August 2025</time> to <time datetime="2026-11">November 2026</time></span></p>
+            <p class="job__what" data-reveal style="--i: 2">A healthcare platform for a US client, built in Rails and PostgreSQL. I worked on the client’s product team and took on major features across the portal:</p>
+            <ul class="job__list">
+              <li data-reveal style="--i: 3">Appointment scheduling</li>
+              <li data-reveal style="--i: 3.5">Electronic health record integration</li>
+              <li data-reveal style="--i: 4">The launch of the Behavioral Health experience</li>
+              <li data-reveal style="--i: 4.5">Hotwire and Tailwind interfaces on the client’s design system, with tests</li>
+            </ul>
           </article>
           <article class="entry" data-reveal style="--i: 1">
             <h3>QA and UI review, Agency Toolchest</h3>
@@ -225,6 +229,6 @@
       </ul>
     </div>
   </footer>
-  <script src="motion.js?v=28"></script>
+  <script src="motion.js?v=30"></script>
 </body>
 </html>

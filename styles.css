@@ -181,7 +181,7 @@ html:not(.js) [data-loop-toggle] { display: none; }
     .log::before, .log::after { position: absolute; left: 0; top: 0.5em; bottom: 0.5em; width: 3px; content: ""; }
     .log::before { background: var(--color-rule); }
     .log::after { background: var(--color-accent); transform: scaleY(0); transform-origin: top center; animation: record-grow linear both; animation-timeline: --record; animation-range: cover 0% cover 55%; }
-    .log__when { opacity: 0.45; animation: record-date linear both; animation-timeline: --record; }
+    .log__when { opacity: 0.6; animation: record-date linear both; animation-timeline: --record; }
     .log li:nth-child(1) .log__when { animation-range: cover 0% cover 11%; }
     .log li:nth-child(2) .log__when { animation-range: cover 11% cover 22%; }
     .log li:nth-child(3) .log__when { animation-range: cover 22% cover 33%; }

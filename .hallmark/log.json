@@ -1,0 +1,24 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "the work pinned over evidence",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Banner, the recording as the first section",
+  "nav": "edge-aligned bar, the wordmark and three contact links",
+  "footer": "a mast, the wordmark over the mail",
+  "imagery": "recording 1 and screenshots 3, the owners own from the live OscarsMates, signed out",
+  "photos": [],
+  "sections": "Hero, Showcase (the recording), OscarsMates (Pinned chapter), Facts (Rows), What I work with (Figures on an ink band), Visuality (head beside Rows), I learned by building (Statement and dated rows), Mast",
+  "signature": "the OscarsMates screens changing while the chapter holds still, on a canvas that tints toward indigo",
+  "waived": [
+   "49b"
+  ],
+  "prompt": "Portfolio redesign in the light palette of the CV with the motion of the approved prototype",
+  "date": "2026-11-30",
+  "entry": "index.html",
+  "fingerprint": "Left-margin|Asymmetric spans|Hairline rule|Solid|Tightly cropped to the grid|Fade-up stagger"
+ }
+]

@@ -1,106 +1,273 @@
-/* Hallmark · shape: masthead over evidence · genre: editorial (custom, inherited from the CV) · theme: custom · job: hire · idea: "A junior's page where every claim sits beside the thing a recruiter can check: the app, the specs, the CI" · vibe: "white sheet, thin rules, one indigo signal" */
-/* Hallmark · paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Lato · body: Lato · hero: top-heavy, the CV's name-then-summary order at screen scale, the product running full width under it · nav: the CV topbar carried over, wordmark then GitHub, LinkedIn, email and the city between hairlines, no button · footer: a short mast on a darker paper, one mailto set large, the city, two links · imagery: screenshots 2, the owner's own from the public OscarsMates README · signature: the tracked-caps name over the live movies index */
-/* Hallmark · axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a junior portfolio is a crowded shelf; led with her own app as evidence and kept every line checkable */
-/* Hallmark · waive 1 · the CV (~/Documents/cv/cv.html) sets Lato and the brief binds the page to the CV · the page inherits the CV's face so both read as one set */
-@import url("./tokens.css");
+/* Hallmark · shape: the work pinned over evidence · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97.8% 0.005 285) · accent: oklch(46.2% 0.242 275) · display: Archivo · body: Lato · hero: Banner, the name and one sentence over half the screen, the recording as the first section · nav: edge-aligned bar, the wordmark and three contact links · footer: a mast, the wordmark over the mail · signature: the OscarsMates screens changing while the chapter holds still, on a canvas that tints toward indigo
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, no logged build to rotate against, so the variety is argued on the page: the work comes before any figure, the record after it, and no section repeats a composition */
+/* Hallmark · answered F8 · pane, step and the progress line are three parts of one pinned chapter, all keyed to the same --case timeline; and, at the owner's ask for motion on every screen, the record's spine on its own --record timeline, one screen away */
+/* Hallmark · dismissed 23 · the fold's accent is the one filled button and the claim, about 1% of the screen; the rest of what the lint reads as accent is the recording's own posters */
+/* Hallmark · hero-review: in-thread · 1 finding, the pause control hung 18px under the recording · 1 resolved */
+/* Hallmark · finish-review: in-thread · 1 finding, the RSpec count prints in the facts and again in the figures (69 allows two) · 0 resolved, 1 left to the owner · gap: none. Measured, not viewed: this session's model reads no images */
+@import url("./tokens.css?v=44");
 @import url("./base.css");
 
-/* ---------- topbar: the CV's own contact bar ---------- */
+/* ---------- the canvas: paper, then the indigo tint while the work chapter is on screen ---------- */
+body { transition: background-color var(--dur-scene) var(--ease-in-out); }
+body[data-scene="case"] { background: var(--color-scene); }
+
+/* ---------- one reveal: a fade with an 8px rise, once, visible without the script ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 40ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- lines that rise: a marked element's text starts below its own mask and rises into place once, on the same trigger and stagger as the reveal. The mask keeps an eighth of an em under the line, so descenders and focus rings survive it. ---------- */
+.js [data-reveal].rise-only { opacity: 1; transform: none; }
+.js .rise { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.js .rise__in { display: block; min-width: 0; transform: translateY(var(--rise-from, 120%)); transition: transform var(--dur-rise) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .is-in .rise__in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rise__in { transform: none; transition: none; } }
+
+/* ---------- nav: the wordmark at one edge, the three ways to reach her at the other ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
-
 .topbar { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.topbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); min-height: var(--space-2xl); padding-block: var(--space-md); }
+.topbar__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); min-height: var(--space-2xl); padding-block: var(--space-sm); }
 .wordmark { color: var(--color-ink); font: 700 var(--text-md)/1 var(--font-display); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .wordmark:hover { color: var(--color-accent); }
-.topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
-.topbar__list li { display: flex; align-items: center; gap: var(--space-sm); }
-.topbar__list li + li::before { width: var(--rule-hair); height: var(--space-lg); background: var(--color-rule); content: ""; }
-.topbar__list a { color: var(--color-ink); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
-.topbar__list a:hover { color: var(--color-accent); text-decoration: underline; }
+.topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.topbar__list a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.topbar__list a:hover { color: var(--color-accent); }
+.mail__short { display: none; }
 
-/* ---------- hero: name, one sentence, actions, then the product full width ---------- */
-.hero { padding-top: var(--space-xl); }
-.hero__name { color: var(--color-ink); font: 700 var(--text-display)/1.06 var(--font-display); letter-spacing: 0.24em; text-transform: uppercase; }
-.hero__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; margin-top: var(--space-xl); }
-.hero__lede { max-width: 34ch; font: italic 300 var(--text-xl)/1.4 var(--font-body); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-xs); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-sm)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+/* ---------- controls: one filled primary, outlined secondaries ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.btn--quiet { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn--quiet { background: transparent; border-color: var(--color-ink-2); color: var(--color-ink); }
 .btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-ink); color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } }
 
-.hero__shot { margin: var(--space-xl) 0 0; }
-.hero__shot figcaption { margin-bottom: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); }
-.shot { display: block; width: 100%; height: auto; object-fit: cover; object-position: top center; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; }
-
-/* ---------- section heads: the CV's short bar above the heading ---------- */
-.section-title { position: relative; margin: 0 0 var(--space-lg); padding-top: var(--space-md); max-width: 22ch; color: var(--color-ink); font: 700 var(--text-section)/1.1 var(--font-display); letter-spacing: var(--tracking-display); }
-.section-title::before { position: absolute; top: 0; left: 0; width: var(--space-2xl); height: var(--space-2xs); background: var(--color-accent); content: ""; }
-
-/* ---------- OscarsMates: the case, a spec list beside the second screen ---------- */
-.case { padding-top: var(--section-gap); }
-.case__grid { display: grid; grid-template-areas: "head shot" "links shot" "facts shot"; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; }
-.case__head { grid-area: head; }
-.case__shot { grid-area: shot; margin: 0; }
-.facts { grid-area: facts; display: grid; gap: var(--space-md) 0; margin: var(--space-lg) 0 0; }
-.case__intro { max-width: 46ch; }
-.case__links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: var(--rule-hair); text-underline-offset: 0.16em; transition: color var(--dur-short) var(--ease-out); }
-.link:hover, .link:active { color: var(--color-ink); }
-.link:visited { color: var(--color-accent); }
-.facts > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
-.facts dt { color: var(--color-ink); font-weight: 700; }
-.facts dd { max-width: 48ch; margin: 0; color: var(--color-ink-2); }
+.link:hover { color: var(--color-ink); }
 
-/* ---------- experience: the CV's sheet lying on the desk ---------- */
-.desk { margin-top: var(--section-gap-s); padding-block: var(--space-3xl); background: var(--color-paper-3); }
-.sheet { padding: var(--space-3xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-.sheet__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); margin-top: var(--space-xl); }
-.sheet__side section + section { margin-top: var(--space-xl); }
-.sheet h3 { margin: 0 0 var(--space-md); max-width: 30ch; color: var(--color-ink); font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.01em; }
-.sheet__side h3 { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
-.ticks { margin: 0; padding: 0; list-style: none; }
-.ticks li { position: relative; padding-left: var(--space-lg); }
-.ticks li::before { position: absolute; left: 0; color: var(--color-accent); content: "›"; }
-.entry + .entry { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
-.date { margin: 0; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.entry p { max-width: 60ch; margin: var(--space-md) 0 0; }
+/* ---------- hero: the name, one sentence in two lines, two actions, over half the screen ---------- */
+.hero { display: flex; flex-direction: column; justify-content: center; min-height: 56svh; padding-block: var(--space-lg); }
+.hero__name { font-size: var(--text-hero); line-height: 0.94; letter-spacing: -0.03em; }
+.hero__lead { margin-top: var(--space-md); max-width: 44ch; color: var(--color-ink); font: 700 var(--text-claim)/1.15 var(--font-display); letter-spacing: -0.015em; }
+.hero__lead .claim-line { display: block; }
+.hero__lead .claim { color: var(--color-accent); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 
-/* ---------- about: one statement, then the dated record ---------- */
-.about { padding-top: var(--section-gap); }
-.statement { max-width: 46ch; font: italic 300 var(--text-lg)/1.45 var(--font-body); }
-.log { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
-.log li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+/* ---------- the first section: the app running, full width ---------- */
+.showcase { padding-top: var(--space-lg); }
+.showcase__frame { width: 100%; margin: 0; }
+.showcase__video { position: relative; }
+.showcase__frame video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; background: var(--color-paper-3); }
+.showcase__frame figcaption { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
+.loop__toggle { position: absolute; right: var(--space-md); bottom: var(--space-md); background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.loop__toggle:hover { background: var(--color-paper-2); border-color: var(--color-paper); color: var(--color-ink); }
+[data-loop]:not(.is-running) *, [data-loop]:not(.is-running) *::before, [data-loop]:not(.is-running) *::after { animation-play-state: paused !important; }
+html:not(.js) [data-loop-toggle] { display: none; }
+@media (prefers-reduced-motion: reduce) { [data-loop-toggle] { display: none; } }
+
+/* ---------- OscarsMates: a chapter that holds still while three screens pass ---------- */
+/* Still, in every browser: the title and its line, then three rows, each a step beside its screen. */
+.case__stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "s1" "p1" "s2" "p2" "s3" "p3" "s4" "p4" "links"; gap: var(--space-lg) var(--gap-columns); align-items: start; padding-block: var(--section-gap-s); }
+.case__title { grid-area: title; }
+.case__intro { grid-area: intro; max-width: 44ch; color: var(--color-ink-2); font-size: var(--text-lead); }
+.step { margin: 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
+.step--1 { grid-area: s1; } .step--2 { grid-area: s2; } .step--3 { grid-area: s3; } .step--4 { grid-area: s4; }
+.case__media { display: contents; }
+.pane { margin: 0; }
+.pane img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; background: var(--color-paper-3); }
+.pane:nth-child(1) { grid-area: p1; } .pane:nth-child(2) { grid-area: p2; } .pane:nth-child(3) { grid-area: p3; } .pane:nth-child(4) { grid-area: p4; }
+.case__links { grid-area: links; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 48rem) {
+  .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title title" "intro intro" "s1 p1" "s2 p2" "s3 p3" "s4 p4" "links links"; align-items: center; row-gap: var(--space-2xl); padding-block: var(--section-gap); }
+}
+/* Moving, where scroll-driven animations run: the chapter pins for less than two screens; its own timeline hands the turn to each step and each screen in turn, and fills the progress line. One step reads at a time, at full contrast. A narrow window sets the screen above the step; a wide one beside it. */
+.case__steps { display: contents; }
+.case__progress { display: none; }
+.case__slider, .case__tabs { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    /* Four steps, so the chapter holds a little longer: each step gets about forty percent of a screen. */
+    .case__track { min-height: 260vh; view-timeline: --case block; }
+    .case__stage { position: sticky; top: 0; box-sizing: border-box; min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "progress" "media" "steps" "links"; align-content: center; align-items: start; row-gap: var(--space-lg); padding-block: var(--space-lg); }
+    .case__progress { display: block; grid-area: progress; width: 128px; height: 2px; background: var(--color-rule); overflow: hidden; }
+    .case__progress span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; animation: case-progress linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .case__media { display: block; grid-area: media; position: relative; align-self: start; width: 100%; aspect-ratio: 16 / 9; max-height: 40svh; }
+    .pane { position: absolute; inset: 0; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .pane img { height: 100%; }
+    .pane:nth-child(1) { animation-name: case-screen-1; } .pane:nth-child(2) { animation-name: case-screen-2; } .pane:nth-child(3) { animation-name: case-screen-3; } .pane:nth-child(4) { animation-name: case-screen-4; }
+    .case__steps { display: grid; grid-area: steps; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+    .step { grid-area: 1 / 1; margin: 0; padding-top: 0; border-top: 0; color: var(--color-ink); font-size: var(--text-xl); line-height: 1.35; animation: 1s linear both; animation-timeline: --case; animation-range: contain 0% contain 100%; }
+    .step--1 { animation-name: case-step-1; } .step--2 { animation-name: case-step-2; } .step--3 { animation-name: case-step-3; } .step--4 { animation-name: case-step-4; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .case__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "title media" "intro media" "progress media" "steps media" "links media"; grid-template-rows: auto auto auto 1fr auto; align-items: start; row-gap: var(--space-lg); padding-block: var(--space-2xl); }
+    .case__media { align-self: center; max-height: none; }
+  }
+}
+@keyframes case-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes case-step-1 { from, 22% { opacity: 1; transform: none; } 28%, to { opacity: 0; transform: translateY(-8px); } }
+@keyframes case-step-2 { from, 24% { opacity: 0; transform: translateY(12px); } 30%, 47% { opacity: 1; transform: none; } 53%, to { opacity: 0; transform: translateY(-8px); } }
+@keyframes case-step-3 { from, 49% { opacity: 0; transform: translateY(12px); } 55%, 72% { opacity: 1; transform: none; } 78%, to { opacity: 0; transform: translateY(-8px); } }
+@keyframes case-step-4 { from, 74% { opacity: 0; transform: translateY(12px); } 80%, to { opacity: 1; transform: none; } }
+@keyframes case-screen-1 { from, to { opacity: 1; } }
+@keyframes case-screen-2 { from, 24% { opacity: 0; transform: scale(1.03); } 30%, to { opacity: 1; transform: none; } }
+@keyframes case-screen-3 { from, 49% { opacity: 0; transform: scale(1.03); } 55%, to { opacity: 1; transform: none; } }
+@keyframes case-screen-4 { from, 74% { opacity: 0; transform: scale(1.03); } 80%, to { opacity: 1; transform: none; } }
+
+/* ---------- how I built it: the chapter's own rows, on its canvas, closing it before the ink band. The rows take the chapter's row size, so the facts read as its last beat, not as a table from another page. ---------- */
+.facts { padding-bottom: var(--section-gap); }
+.facts h3 { margin-bottom: var(--space-xl); font-size: var(--text-xl); }
+.facts dl { margin: 0; }
+.facts dl > div { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-scene); }
+.facts dl > div:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-scene); }
+/* Each row takes the page's one reveal, and its hairline draws from the left as the row arrives, 40ms apart. Without the script the rule is simply there. */
+.js .facts dl > div { border-top-color: transparent; }
+.js .facts dl > div::before { position: absolute; inset: -1px 0 auto 0; height: var(--rule-hair); background: var(--color-rule-scene); content: ""; transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-long) var(--ease-in-out); transition-delay: calc(var(--i, 0) * 40ms); pointer-events: none; }
+.js .facts dl > div.is-in::before { transform: scaleX(1); }
+@media (min-width: 40.02rem) {
+  /* Wider than a phone, each label and sentence rise from below their own cells while the hairline draws; the row itself stays put. */
+  .js .facts dl > div[data-reveal] { opacity: 1; transform: none; }
+  .js .facts .rise__in { --rise-from: 4.6em; transition-delay: calc(var(--i, 0) * 30ms); }
+}
+.facts dt { grid-column: 1 / 5; color: var(--color-ink); font-weight: 700; font-size: var(--text-lg); line-height: 1.45; }
+.facts dd { grid-column: 6 / 13; margin: 0; max-width: 60ch; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
+
+/* ---------- what I work with: the figures and the tools on ink ---------- */
+.band { padding-block: var(--section-gap-s); background: var(--color-ink); color: var(--color-on-ink); }
+.band h2 { color: var(--color-paper); }
+/* The band's head: the heading and its one figure side by side, tops aligned. */
+.band__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.band__head h2 { grid-column: 1 / 8; }
+.band__head .stats { grid-column: 9 / 13; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
+.stats > div { display: flex; flex-direction: column-reverse; align-items: flex-start; padding-inline: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule-dark); }
+.stats > div:first-child { padding-left: 0; border-left: 0; }
+.stats dd { margin: 0; color: var(--color-paper); font: 700 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+/* A figure that counts stays blank until it starts, so the final value never flashes before the zero. Without the script, under reduced motion and on paper it stands at its value. */
+[data-count] { transition: opacity var(--dur-short) var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) { .js [data-count]:not(.is-counting) { opacity: 0; } }
+@media print { .js [data-reveal], .js [data-count] { opacity: 1 !important; transform: none !important; } .js .facts dl > div::before { transform: scaleX(1) !important; } .js .rise__in { transform: none !important; } .log__when { opacity: 1 !important; } }
+.stats dt { margin-top: var(--space-md); color: var(--color-on-ink); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-2xl); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.tools li { position: relative; padding-left: var(--space-lg); }
+.tools li::before { position: absolute; left: 0; color: var(--color-paper); content: "›"; }
+.languages { margin-top: var(--space-2xl); }
+.languages p { margin-top: var(--space-xs); }
+
+/* ---------- what I did at Visuality: the head beside the two entries ---------- */
+.work { padding-top: var(--section-gap); }
+.work__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.work__head { grid-column: 1 / 5; }
+.work__list { grid-column: 6 / 13; margin: 0; padding: 0; list-style: none; }
+.entry { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.entry:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.date { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.entry p { margin-top: var(--space-md); }
+
+/* ---------- what the people I worked with say: one quote set large, three beside each other under hairlines, each with its author ---------- */
+.voices { padding-top: var(--section-gap); }
+.voice { margin: 0; --rise-from: 40%; }
+.voice blockquote { margin: 0; }
+.voice--lead p { max-width: 46ch; font: italic 300 var(--text-2xl)/1.3 var(--font-body); color: var(--color-ink); }
+.voice figcaption { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }
+.voice--lead figcaption { max-width: 52ch; font-size: var(--text-md); }
+.voices__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin-top: var(--space-2xl); }
+.voices__grid .voice { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.voices__grid .voice p { font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-2); }
+.voices__more { margin-top: var(--space-2xl); }
+
+/* ---------- I learned by building: a statement, then the dated record ---------- */
+.about { padding-top: var(--section-gap-l); }
+.statement { max-width: 26ch; font: italic 300 var(--text-3xl)/1.25 var(--font-body); color: var(--color-ink); }
+.log { display: grid; margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.log li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
 .log li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.log__when { color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.about__now { max-width: 60ch; margin: var(--space-2xl) 0 0; }
+.log__when { grid-column: 1 / 4; color: var(--color-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.log li > span:last-child { grid-column: 4 / 13; }
+/* ---------- the record draws itself: a spine grows down the list's left edge as the list passes through the screen, and each date lights as the spine reaches it. Without scroll-driven animation, on a phone and under reduced motion, the record stands plain. ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40.02rem) {
+    .log { position: relative; padding-left: var(--space-xl); view-timeline: --record block; }
+    .log::before, .log::after { position: absolute; left: 0; top: 0.5em; bottom: 0.5em; width: 3px; content: ""; }
+    .log::before { background: var(--color-rule); }
+    .log::after { background: var(--color-accent); transform: scaleY(0); transform-origin: top center; animation: record-grow linear both; animation-timeline: --record; animation-range: cover 0% cover 55%; }
+    .log__when { opacity: 0.6; animation: record-date linear both; animation-timeline: --record; }
+    .log li:nth-child(1) .log__when { animation-range: cover 0% cover 11%; }
+    .log li:nth-child(2) .log__when { animation-range: cover 11% cover 22%; }
+    .log li:nth-child(3) .log__when { animation-range: cover 22% cover 33%; }
+    .log li:nth-child(4) .log__when { animation-range: cover 33% cover 44%; }
+    .log li:nth-child(5) .log__when { animation-range: cover 44% cover 55%; }
+  }
+}
+@keyframes record-grow { to { transform: scaleY(1); } }
+@keyframes record-date { to { opacity: 1; } }
+.about__now { margin-top: var(--space-2xl); max-width: 50ch; }
 
-/* ---------- mast: the close is contact ---------- */
-.mast { margin-top: var(--section-gap); padding-block: var(--space-3xl); background: var(--color-paper-2); }
-.mast__mail { display: inline-block; margin-top: var(--space-lg); color: var(--color-accent); font: 700 clamp(1.25rem, 1.6vw + 0.9rem, 3.25rem)/1.15 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; overflow-wrap: break-word; transition: color var(--dur-short) var(--ease-out); }
+/* ---------- the close: a mast, the mail set large ---------- */
+.mast { margin-top: var(--section-gap-l); padding-block: var(--space-3xl); background: var(--color-paper-2); }
+/* The address is 17.9em wide in Archivo 700, so its size is whatever keeps it on one line inside the container (18.2em leaves a margin); it never wraps. */
+.mast__mail { display: block; width: fit-content; max-width: 100%; margin-top: var(--space-lg); color: var(--color-accent); font-family: var(--font-display); font-weight: 700; font-size: min(3.75rem, calc((100vw - 2 * var(--gutter)) / 18.2)); line-height: 1.15; letter-spacing: var(--tracking-display); white-space: nowrap; text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
 .mast__mail:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-.mast__line { margin: var(--space-lg) 0 0; }
-.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+.mast__line { margin-top: var(--space-xl); }
+.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
 
 /* ---------- phone ---------- */
 @media (max-width: 60rem) {
-  .hero__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
-  .hero__actions { justify-content: flex-start; }
-  .case__grid { grid-template-areas: "head" "links" "shot" "facts"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .sheet { padding: var(--space-2xl); }
-  .sheet__grid { grid-template-columns: minmax(0, 1fr); }
-  .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+  .facts dl > div, .work__grid, .log li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
+  .facts dt, .facts dd, .work__head, .work__list, .log__when, .log li > span:last-child { grid-column: 1 / -1; }
+  .work__head { margin-bottom: var(--space-xl); }
+  .voices__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .band__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .band__head h2, .band__head .stats { grid-column: 1 / -1; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div { padding: var(--space-md) 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-rule-dark); }
+  .stats > div:first-child { padding-top: 0; border-top: 0; }
 }
 @media (max-width: 40rem) {
-  .hero { padding-top: var(--space-lg); }
-  .btn { flex: 1 1 100%; }
-  .hero__shot .shot { aspect-ratio: 4 / 3; object-position: left top; }
-  .sheet { padding: var(--space-lg); }
-  .facts > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
-  .mast__mail { font-size: var(--text-md); }
+  /* Both actions share one row. */
+  .hero__actions { flex-wrap: nowrap; }
+  .hero__actions .btn { flex: 1 1 auto; padding-inline: clamp(var(--space-sm), 3vw, var(--space-lg)); font-size: 15px; }
+  /* The chapter's three links stay on one line too. */
+  .case__links { flex-wrap: nowrap; justify-content: center; gap: var(--space-xs); font-size: clamp(0.75rem, 3.5vw, 1rem); }
+  .case__links .link { white-space: nowrap; }
+  /* On a phone each fact folds into one paragraph: the label bold at its head, then its sentence, a step smaller and tighter than the rows on paper. */
+  .facts dl > div { display: block; padding-block: var(--space-md); }
+  .facts dt, .facts dd { display: inline; font-size: var(--text-lead); }
+  .facts dt::after { content: ". "; }
+  .facts .rise, .facts .rise__in { display: contents; }
+  .voice--lead p { font-size: var(--text-xl); }
+  /* The topbar keeps one row: the address shortens to its word, and the gaps narrow. */
+  .mail__long { display: none; }
+  .mail__short { display: inline; }
+  .topbar__row, .topbar__list { column-gap: var(--space-md); }
+  /* OscarsMates on a phone: one screen at a time under its step, swiped or moved by two buttons, its line filling with the scroll. The three rows stay for wider windows. */
+  .case__steps, .case__media { display: none; }
+  .case__stage { grid-template-areas: "title" "intro" "tabs" "slides" "progress" "links"; row-gap: var(--space-md); }
+  .case__slider { grid-area: slides; display: flex; gap: var(--space-md); margin-top: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .case__slider::-webkit-scrollbar { display: none; }
+  .case__slider:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .case__slider .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .case__slider .step { margin-top: var(--space-md); padding-top: 0; border-top: 0; color: var(--color-ink); }
+  .case__progress { grid-area: progress; display: block; width: 128px; height: 2px; margin-top: var(--space-sm); background: var(--color-rule); overflow: hidden; }
+  .case__progress span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; }
+  .case__tabs { grid-area: tabs; display: flex; justify-content: center; gap: var(--space-xs); margin-top: var(--space-sm); }
+  .case__tab { position: relative; min-height: 44px; padding: 0 var(--space-sm); border: 0; background: none; color: var(--color-ink-2); font: 700 var(--text-md)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+  .case__tab::after { position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--color-rule); content: ""; }
+  .case__tab[aria-selected="true"] { color: var(--color-accent); }
+  .case__tab[aria-selected="true"]::after { background: var(--color-accent); }
+  .case__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  html:not(.js) .case__tabs { display: none; }
+  /* The close on a phone: a tighter mast, its heading a step above the address */
+  .mast { padding-block: var(--space-2xl); }
+  .mast h2 { font-size: var(--text-xl); }
+  /* The address keeps one line, so it is a filled action instead of display type: as large as fits, unmistakable at the end of the page */
+  .mast__mail { display: inline-block; width: auto; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: min(3.75rem, calc((100vw - 2 * var(--gutter) - 2 * var(--space-md)) / 18.2)); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .mast__mail:hover { background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
+  .mast__mail .rise { border-radius: var(--radius-pill); }
 }

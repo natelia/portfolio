@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="media/om-movies-poster.webp">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,6 +61,7 @@
             <p class="step step--1">Track every Oscar-nominated film you watch. Search, filter, and follow your progress for each awards year.</p>
             <p class="step step--2">Race friends: films, minutes and nominations, in two modes.</p>
             <p class="step step--3">Predict the winners: pick your favorites in each category and see vote counts from your mates.</p>
+            <p class="step step--4">Follow mates: their reviews land in your timeline as they watch.</p>
           </div>
 
           <div class="case__media">
@@ -76,14 +77,19 @@
               <img src="img/oscarsmates-nominations.webp" width="1440" height="810" loading="lazy"
                    alt="Nominations by category, starting with the ten Best Picture films">
             </figure>
+            <figure class="pane">
+              <img src="img/oscarsmates-timeline.webp" width="1280" height="720" loading="lazy"
+                   alt="OscarsMates timeline: the latest reviews from the mates you follow, each with its film">
+            </figure>
           </div>
 
           <div class="case__tabs" role="tablist" aria-label="OscarsMates screens">
             <button class="case__tab" type="button" role="tab" aria-selected="true" data-slide-to="0">Track</button>
             <button class="case__tab" type="button" role="tab" aria-selected="false" data-slide-to="1">Race</button>
             <button class="case__tab" type="button" role="tab" aria-selected="false" data-slide-to="2">Predict</button>
+            <button class="case__tab" type="button" role="tab" aria-selected="false" data-slide-to="3">Follow</button>
           </div>
-          <div class="case__slider" data-slides tabindex="0" role="group" aria-label="Three screens of OscarsMates">
+          <div class="case__slider" data-slides tabindex="0" role="group" aria-label="Four screens of OscarsMates">
             <figure class="slide pane">
               <img src="img/oscarsmates-movies.webp" width="1280" height="660" loading="lazy"
                    alt="OscarsMates movies index: Oscar-nominated films as posters, with search, filters and watched progress">
@@ -98,6 +104,11 @@
               <img src="img/oscarsmates-nominations.webp" width="1440" height="810" loading="lazy"
                    alt="Nominations by category, starting with the ten Best Picture films">
               <figcaption class="step step--3">Predict the winners: pick your favorites in each category and see vote counts from your mates.</figcaption>
+            </figure>
+            <figure class="slide pane">
+              <img src="img/oscarsmates-timeline.webp" width="1280" height="720" loading="lazy"
+                   alt="OscarsMates timeline: the latest reviews from the mates you follow, each with its film">
+              <figcaption class="step step--4">Follow mates: their reviews land in your timeline as they watch.</figcaption>
             </figure>
           </div>
 
@@ -241,6 +252,6 @@
       </ul>
     </div>
   </footer>
-  <script src="motion.js?v=40"></script>
+  <script src="motion.js?v=41"></script>
 </body>
 </html>

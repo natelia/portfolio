@@ -18,6 +18,16 @@
     }
   }, { rootMargin: '0px 0px -10% 0px' });
   for (const el of document.querySelectorAll('[data-reveal]')) reveal.observe(el);
+  /* The last stretch of a page can hold an element that never passes the tenth-of-the-viewport line, so at the end of the scroll everything on screen arrives. */
+  const settle = () => {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+    for (const el of document.querySelectorAll('[data-reveal]:not(.is-in)')) {
+      if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('is-in'); reveal.unobserve(el); }
+    }
+  };
+  window.addEventListener('scroll', settle, { passive: true });
+  window.addEventListener('resize', settle);
+  settle();
 
   /* 2. The canvas: paper by default, the indigo tint while the work chapter fills the middle of the screen, its five facts included, so they keep the chapter's canvas until the ink band takes over. A threshold, never a scrub. */
   const track = document.querySelector('[data-scene-track]');

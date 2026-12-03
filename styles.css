@@ -36,7 +36,6 @@ body[data-scene="case"] { background: var(--color-scene); }
 .topbar__list a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .topbar__list a:hover { color: var(--color-accent); }
 .mail__short { display: none; }
-.mail__break { display: none; }
 
 /* ---------- controls: one filled primary, outlined secondaries ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -267,7 +266,8 @@ html:not(.js) [data-loop-toggle] { display: none; }
   /* The close on a phone: a tighter mast, its heading a step above the address */
   .mast { padding-block: var(--space-2xl); }
   .mast h2 { font-size: var(--text-xl); }
-  /* The address breaks once, before the @, on purpose, so it can be set a step larger than body text */
-  .mail__break { display: inline; }
-  .mast__mail { white-space: normal; font-size: min(3.75rem, calc((100vw - 2 * var(--gutter)) / 14.5)); }
+  /* The address keeps one line, so it is a filled action instead of display type: as large as fits, unmistakable at the end of the page */
+  .mast__mail { display: inline-block; width: auto; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: min(3.75rem, calc((100vw - 2 * var(--gutter) - 2 * var(--space-md)) / 18.2)); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .mast__mail:hover { background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
+  .mast__mail .rise { border-radius: var(--radius-pill); }
 }

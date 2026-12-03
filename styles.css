@@ -35,6 +35,7 @@ body[data-scene="case"] { background: var(--color-scene); }
 .topbar__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .topbar__list a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .topbar__list a:hover { color: var(--color-accent); }
+.mail__short { display: none; }
 
 /* ---------- controls: one filled primary, outlined secondaries ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -88,6 +89,7 @@ html:not(.js) [data-loop-toggle] { display: none; }
 /* Moving, where scroll-driven animations run: the chapter pins for less than two screens; its own timeline hands the turn to each step and each screen in turn, and fills the progress line. One step reads at a time, at full contrast. A narrow window sets the screen above the step; a wide one beside it. */
 .case__steps { display: contents; }
 .case__progress { display: none; }
+.case__slider, .case__nav { display: none; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
     .case__track { min-height: 240vh; view-timeline: --case block; }
@@ -232,4 +234,24 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .facts dt::after { content: ". "; }
   .facts .rise, .facts .rise__in { display: contents; }
   .voice--lead p { font-size: var(--text-xl); }
+  /* The topbar keeps one row: the address shortens to its word, and the gaps narrow. */
+  .mail__long { display: none; }
+  .mail__short { display: inline; }
+  .topbar__row, .topbar__list { column-gap: var(--space-md); }
+  /* OscarsMates on a phone: one screen at a time under its step, swiped or moved by two buttons, its line filling with the scroll. The three rows stay for wider windows. */
+  .case__steps, .case__media { display: none; }
+  .case__stage { grid-template-areas: "title" "intro" "slides" "progress" "nav" "links"; row-gap: var(--space-md); }
+  .case__slider { grid-area: slides; display: flex; gap: var(--space-md); margin-top: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .case__slider::-webkit-scrollbar { display: none; }
+  .case__slider:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .case__slider .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .case__slider .step { margin-top: var(--space-md); padding-top: 0; border-top: 0; color: var(--color-ink); }
+  .case__progress { grid-area: progress; display: block; width: 128px; height: 2px; margin-top: var(--space-sm); background: var(--color-rule); overflow: hidden; }
+  .case__progress span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; }
+  .case__nav { grid-area: nav; display: flex; gap: var(--space-xs); }
+  .case__nav .btn { min-height: 44px; padding: 0 var(--space-md); }
+  html:not(.js) .case__nav { display: none; }
+  /* The close on a phone: a tighter mast, its heading a step above the address */
+  .mast { padding-block: var(--space-2xl); }
+  .mast h2 { font-size: var(--text-xl); }
 }

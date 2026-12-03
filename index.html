@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="media/om-movies-poster.webp">
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
       <ul class="topbar__list">
         <li><a href="https://github.com/natelia" rel="me">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/natalia-gajewska-1a2b8131a/" rel="me">LinkedIn</a></li>
-        <li><a href="mailto:natalia.jadwiga.gajewska@gmail.com">natalia.jadwiga.gajewska@gmail.com</a></li>
+        <li><a href="mailto:natalia.jadwiga.gajewska@gmail.com"><span class="mail__long">natalia.jadwiga.gajewska@gmail.com</span><span class="mail__short">Email</span></a></li>
       </ul>
     </nav>
   </header>
@@ -76,6 +76,28 @@
               <img src="img/oscarsmates-nominations.webp" width="1440" height="810" loading="lazy"
                    alt="Nominations by category, starting with the ten Best Picture films">
             </figure>
+          </div>
+
+          <div class="case__slider" data-slides tabindex="0" role="group" aria-label="Three screens of OscarsMates">
+            <figure class="slide pane">
+              <img src="img/oscarsmates-movies.webp" width="1280" height="660" loading="lazy"
+                   alt="OscarsMates movies index: Oscar-nominated films as posters, with search, filters and watched progress">
+              <figcaption class="step step--1">Track every Oscar-nominated film you watch. Search, filter, and follow your progress for each awards year.</figcaption>
+            </figure>
+            <figure class="slide pane">
+              <img src="img/oscarsmates-ranking.webp" width="1280" height="744" loading="lazy"
+                   alt="OscarsMates mates ranking: films watched, minutes and nominations next to friends you follow">
+              <figcaption class="step step--2">Race friends: films, minutes and nominations, in two modes.</figcaption>
+            </figure>
+            <figure class="slide pane">
+              <img src="img/oscarsmates-nominations.webp" width="1440" height="810" loading="lazy"
+                   alt="Nominations by category, starting with the ten Best Picture films">
+              <figcaption class="step step--3">Predict the winners: pick your favorites in each category and see vote counts from your mates.</figcaption>
+            </figure>
+          </div>
+          <div class="case__nav">
+            <button class="btn btn--quiet" type="button" data-slide-prev>Previous</button>
+            <button class="btn btn--quiet" type="button" data-slide-next>Next</button>
           </div>
 
           <ul class="case__links" data-reveal style="--i: 2">
@@ -217,6 +239,6 @@
       </ul>
     </div>
   </footer>
-  <script src="motion.js?v=35"></script>
+  <script src="motion.js?v=39"></script>
 </body>
 </html>

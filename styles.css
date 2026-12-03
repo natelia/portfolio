@@ -59,14 +59,8 @@ body[data-scene="case"] { background: var(--color-scene); }
 .hero__lead .claim { color: var(--color-accent); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 
-/* ---------- CloseKnit, named at once: a quiet line under the name, so the commercial work is read before anything scrolls; the block itself waits in My experience ---------- */
-.client { padding-block: var(--space-lg); background: var(--color-paper-2); color: var(--color-ink); }
-.client__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
-.client p { grid-column: 1 / 10; max-width: 50ch; font-size: var(--text-lg); line-height: 1.45; }
-.client a { font-weight: 700; }
-
 /* ---------- the first section: the app running, full width ---------- */
-.showcase { padding-top: var(--space-xl); }
+.showcase { padding-top: var(--space-lg); }
 .showcase__frame { width: 100%; margin: 0; }
 .showcase__video { position: relative; }
 .showcase__frame video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-card); outline: var(--keyline); outline-offset: -1px; background: var(--color-paper-3); }
@@ -233,8 +227,6 @@ html:not(.js) [data-loop-toggle] { display: none; }
   .facts dt, .facts dd, .work__head, .work__list, .log__when, .log li > span:last-child { grid-column: 1 / -1; }
   .work__head { margin-bottom: var(--space-xl); }
   .voices__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .client__row { grid-template-columns: minmax(0, 1fr); }
-  .client p { grid-column: 1 / -1; }
   .band__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
   .band__head h2, .band__head .stats { grid-column: 1 / -1; }
   .stats { grid-template-columns: minmax(0, 1fr); }

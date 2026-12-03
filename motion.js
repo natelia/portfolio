@@ -78,22 +78,21 @@
     sync();
   }
 
-  /* 5. The phone's slider: two buttons move it a screen at a time, and its line fills with the scroll. Native scrolling and snapping do the rest, so the screens still change without the script. */
+  /* 5. The phone's slider: three tabs move it a screen at a time, the visible screen selects its tab, and the line fills with the scroll. Native scrolling and snapping do the rest, so the screens still change without the script. */
   for (const el of document.querySelectorAll('[data-slides]')) {
     const stage = el.closest('.case__stage');
     const line = stage && stage.querySelector('.case__progress span');
-    const prev = stage && stage.querySelector('[data-slide-prev]');
-    const next = stage && stage.querySelector('[data-slide-next]');
+    const tabs = stage ? Array.from(stage.querySelectorAll('[data-slide-to]')) : [];
+    const step = () => el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
     const sync = () => {
       const max = el.scrollWidth - el.clientWidth;
-      const p = max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0;
-      if (line) line.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      if (prev) prev.setAttribute('aria-disabled', String(el.scrollLeft <= 1));
-      if (next) next.setAttribute('aria-disabled', String(el.scrollLeft >= max - 1));
+      const index = Math.min(tabs.length - 1, Math.round(el.scrollLeft / step()));
+      if (line) line.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, el.scrollLeft / max) : 0).toFixed(4) + ')';
+      tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === index)));
     };
-    const move = (dir) => el.scrollBy({ left: dir * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-    if (prev) prev.addEventListener('click', () => move(-1));
-    if (next) next.addEventListener('click', () => move(1));
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      el.scrollTo({ left: Number(tab.dataset.slideTo) * step(), behavior: reduce ? 'auto' : 'smooth' });
+    }));
     el.addEventListener('scroll', sync, { passive: true });
     sync();
   }
